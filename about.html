@@ -1,0 +1,751 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <meta
+      name="description"
+      content="Discover Nexora's story, mission, and vision for making teamwork and project management simpler."
+    />
+
+    <title>About Us | Nexora</title>
+
+    <!-- Google Font: DM Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Tailwind CSS v4 Browser CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <style type="text/tailwindcss">
+      @theme {
+        --color-background: #0d0d0d;
+        --color-surface: #1f1f1f;
+        --color-accent: #d4ff3a;
+        --color-muted: #8a8a85;
+        --color-foreground: #f5f5f0;
+        --font-sans: "DM Sans", sans-serif;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background-color: #0d0d0d;
+        color: #f5f5f0;
+        font-family: "DM Sans", sans-serif;
+      }
+
+      /* Primary lime button */
+      .brand-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 13px 22px;
+        border-radius: 8px;
+        background: #d4ff3a;
+        color: #0d0d0d;
+        font-weight: 700;
+        transition: all 0.25s ease;
+      }
+
+      .brand-button:hover {
+        background: #c3ed25;
+        transform: translateY(-2px);
+      }
+
+      /* Secondary outline button */
+      .outline-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 13px 22px;
+        border: 1px solid #393939;
+        border-radius: 8px;
+        color: #f5f5f0;
+        font-weight: 600;
+        transition: all 0.25s ease;
+      }
+
+      .outline-button:hover {
+        border-color: #d4ff3a;
+        color: #d4ff3a;
+      }
+
+      /* Reusable content cards */
+      .about-card {
+        background: #1f1f1f;
+        border: 1px solid #303030;
+        border-radius: 14px;
+        transition: all 0.3s ease;
+      }
+
+      .about-card:hover {
+        border-color: #d4ff3a;
+        transform: translateY(-5px);
+      }
+
+      /* Small section labels */
+      .eyebrow {
+        color: #d4ff3a;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+      }
+
+      .accent-text {
+        color: #d4ff3a;
+      }
+
+      .section-divider {
+        border-color: #292929;
+      }
+
+      /* Decorative icons used in cards */
+      .value-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        background: rgba(212, 255, 58, 0.1);
+        color: #d4ff3a;
+        font-size: 22px;
+      }
+
+      /* Visible keyboard focus for interactive elements */
+      a:focus-visible,
+      button:focus-visible {
+        outline: 2px solid #d4ff3a;
+        outline-offset: 4px;
+      }
+
+      /* Respect reduced-motion preferences */
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+
+        *,
+        *::before,
+        *::after {
+          transition-duration: 0.01ms !important;
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+        }
+      }
+    </style>
+  </head>
+
+  <body class="antialiased">
+    <!--  NAVBAR  -->
+
+    <header
+      class="sticky top-0 z-50 border-b border-[#292929] bg-[#0d0d0d]/95 backdrop-blur-lg"
+    >
+      <nav
+        class="mx-auto flex max-w-7xl items-center justify-between px-6 py-5 lg:px-10"
+      >
+        <!-- Brand logo -->
+        <a
+          href="index.html"
+          class="text-2xl font-extrabold tracking-tight"
+          aria-label="Nexora home"
+        >
+          Nexora<span class="accent-text">.</span>
+        </a>
+
+        <!-- Desktop navigation -->
+        <div
+          class="hidden items-center gap-9 text-sm font-medium text-[#8a8a85] md:flex"
+        >
+          <a href="index.html" class="transition hover:text-[#d4ff3a]">
+            Home
+          </a>
+
+          <a href="features.html" class="transition hover:text-[#d4ff3a]">
+            Features
+          </a>
+
+          <a href="pricing.html" class="transition hover:text-[#d4ff3a]">
+            Pricing
+          </a>
+
+          <a href="about.html" class="text-[#d4ff3a]" aria-current="page">
+            About
+          </a>
+
+          <a href="contact.html" class="transition hover:text-[#d4ff3a]">
+            Contact
+          </a>
+        </div>
+
+        <!-- Desktop CTA -->
+        <a
+          href="contact.html"
+          class="brand-button hidden text-sm md:inline-flex"
+        >
+          Explore Nexora
+          <span aria-hidden="true">↗</span>
+        </a>
+
+        <!-- Mobile menu button -->
+        <button
+          id="menu-btn"
+          type="button"
+          class="text-2xl text-[#f5f5f0] md:hidden"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+        >
+          <span aria-hidden="true">☰</span>
+        </button>
+      </nav>
+
+      <!-- Mobile navigation -->
+      <div
+        id="mobile-menu"
+        class="hidden border-t border-[#292929] bg-[#0d0d0d] px-6 py-5 md:hidden"
+      >
+        <div class="flex flex-col gap-5 text-sm font-medium text-[#8a8a85]">
+          <a href="index.html" class="hover:text-[#d4ff3a]"> Home </a>
+
+          <a href="features.html" class="hover:text-[#d4ff3a]"> Features </a>
+
+          <a href="pricing.html" class="hover:text-[#d4ff3a]"> Pricing </a>
+
+          <a href="about.html" class="text-[#d4ff3a]" aria-current="page">
+            About
+          </a>
+
+          <a href="contact.html" class="hover:text-[#d4ff3a]"> Contact </a>
+
+          <a href="contact.html" class="brand-button w-fit">
+            Explore Nexora
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!--  HERO SECTION  -->
+
+      <section class="relative overflow-hidden px-6 py-24 md:py-32">
+        <!-- Decorative background glow -->
+        <div
+          aria-hidden="true"
+          class="pointer-events-none absolute -right-40 -top-40 h-[450px] w-[450px] rounded-full bg-[#d4ff3a]/5 blur-[120px]"
+        ></div>
+
+        <div class="relative mx-auto max-w-4xl text-center">
+          <span class="eyebrow">About Nexora</span>
+
+          <h1
+            class="mt-7 text-4xl font-bold leading-tight tracking-tight sm:text-5xl md:text-7xl"
+          >
+            Making work feel
+            <span class="accent-text">simpler.</span>
+            <br class="hidden sm:block" />
+            Making teams stronger.
+          </h1>
+
+          <p
+            class="mx-auto mt-7 max-w-2xl text-base leading-8 text-[#8a8a85] md:text-lg"
+          >
+            Great ideas deserve great execution. Nexora is designed around a
+            simple belief: when teams have clarity, the right tools, and room to
+            focus, better work happens.
+          </p>
+
+          <div class="mt-10 flex flex-wrap justify-center gap-4">
+            <a href="features.html" class="brand-button">
+              Explore Features
+              <span aria-hidden="true">↗</span>
+            </a>
+
+            <a href="#our-story" class="outline-button"> Our Story </a>
+          </div>
+        </div>
+      </section>
+
+      <!--  OUR STORY  -->
+
+      <section id="our-story" class="border-t section-divider px-6 py-24">
+        <div class="mx-auto grid max-w-7xl items-center gap-16 md:grid-cols-2">
+          <!-- Story content -->
+          <div>
+            <span class="eyebrow">Our Story</span>
+
+            <h2
+              class="mt-5 text-3xl font-bold leading-tight tracking-tight sm:text-4xl md:text-5xl"
+            >
+              Less chaos.
+              <span class="accent-text"> More meaningful work. </span>
+            </h2>
+
+            <p class="mt-7 leading-8 text-[#8a8a85]">
+              Modern teams manage projects, conversations, deadlines, and ideas
+              across multiple tools. Keeping everything connected can become a
+              challenge of its own.
+            </p>
+
+            <p class="mt-5 leading-8 text-[#8a8a85]">
+              Nexora is a SaaS product concept built around a better approach to
+              team productivity: bring important workflows together, make
+              progress easier to understand, and help people spend less time
+              managing work and more time doing it.
+            </p>
+
+            <p class="mt-5 leading-8 text-[#8a8a85]">
+              Our goal is to create an experience that feels simple from the
+              first interaction and remains useful as projects become more
+              complex.
+            </p>
+          </div>
+
+          <!-- Illustrative workspace preview -->
+          <div class="relative">
+            <div
+              aria-hidden="true"
+              class="absolute -inset-4 rounded-3xl bg-[#d4ff3a]/5 blur-2xl"
+            ></div>
+
+            <div
+              class="relative rounded-2xl border border-[#343434] bg-[#1f1f1f] p-6 sm:p-9"
+            >
+              <div
+                class="flex items-center justify-between border-b border-[#393939] pb-5"
+              >
+                <div>
+                  <p class="text-sm font-semibold">Workspace Overview</p>
+
+                  <p class="mt-1 text-xs text-[#8a8a85]">Concept preview</p>
+                </div>
+
+                <span
+                  class="rounded-full bg-[#d4ff3a]/10 px-3 py-1 text-xs font-semibold text-[#d4ff3a]"
+                >
+                  Preview
+                </span>
+              </div>
+
+              <!-- Workspace feature tiles -->
+              <div class="mt-7 grid grid-cols-2 gap-4">
+                <div
+                  class="rounded-xl border border-[#393939] bg-[#151515] p-5"
+                >
+                  <div aria-hidden="true" class="text-2xl text-[#d4ff3a]">
+                    ▦
+                  </div>
+
+                  <p class="mt-4 text-2xl font-bold">Projects</p>
+
+                  <p class="mt-1 text-xs text-[#8a8a85]">Organize your work</p>
+                </div>
+
+                <div
+                  class="rounded-xl border border-[#393939] bg-[#151515] p-5"
+                >
+                  <div aria-hidden="true" class="text-2xl text-[#d4ff3a]">
+                    ↗
+                  </div>
+
+                  <p class="mt-4 text-2xl font-bold">Progress</p>
+
+                  <p class="mt-1 text-xs text-[#8a8a85]">Track every step</p>
+                </div>
+
+                <div
+                  class="rounded-xl border border-[#393939] bg-[#151515] p-5"
+                >
+                  <div aria-hidden="true" class="text-2xl text-[#d4ff3a]">
+                    ◎
+                  </div>
+
+                  <p class="mt-4 text-2xl font-bold">Focus</p>
+
+                  <p class="mt-1 text-xs text-[#8a8a85]">
+                    Prioritize what matters
+                  </p>
+                </div>
+
+                <div
+                  class="rounded-xl border border-[#393939] bg-[#151515] p-5"
+                >
+                  <div aria-hidden="true" class="text-2xl text-[#d4ff3a]">
+                    ◇
+                  </div>
+
+                  <p class="mt-4 text-2xl font-bold">Teams</p>
+
+                  <p class="mt-1 text-xs text-[#8a8a85]">
+                    Work better together
+                  </p>
+                </div>
+              </div>
+
+              <!-- Illustrative progress bar -->
+              <div
+                class="mt-5 rounded-xl border border-[#393939] bg-[#151515] p-5"
+              >
+                <div class="flex items-center justify-between">
+                  <p class="text-sm font-semibold">Your next big idea</p>
+
+                  <span class="text-xs text-[#d4ff3a]">
+                    Keep moving
+                    <span aria-hidden="true">→</span>
+                  </span>
+                </div>
+
+                <div class="mt-4 h-2 overflow-hidden rounded-full bg-[#343434]">
+                  <div class="h-full w-3/4 rounded-full bg-[#d4ff3a]"></div>
+                </div>
+
+                <p class="mt-2 text-right text-xs text-[#8a8a85]">
+                  Illustrative progress — not live data
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!--  MISSION & VISION  -->
+
+      <section class="border-t section-divider bg-[#111111] px-6 py-24">
+        <div class="mx-auto max-w-7xl">
+          <div class="mx-auto max-w-2xl text-center">
+            <span class="eyebrow">Our Direction</span>
+
+            <h2
+              class="mt-5 text-3xl font-bold tracking-tight sm:text-4xl md:text-5xl"
+            >
+              Built with a
+              <span class="accent-text">clear purpose.</span>
+            </h2>
+
+            <p class="mt-5 leading-7 text-[#8a8a85]">
+              Every product decision should make work more understandable,
+              manageable, and meaningful.
+            </p>
+          </div>
+
+          <div class="mt-16 grid gap-6 md:grid-cols-2">
+            <!-- Mission card -->
+            <div class="about-card p-8 sm:p-10">
+              <div class="value-icon" aria-hidden="true">◎</div>
+
+              <p class="eyebrow mt-7">Our Mission</p>
+
+              <h3 class="mt-4 text-2xl font-bold">
+                Make productivity accessible.
+              </h3>
+
+              <p class="mt-5 leading-8 text-[#8a8a85]">
+                Our mission is to simplify the way teams organize projects,
+                coordinate tasks, and track progress through an intuitive and
+                connected workspace.
+              </p>
+            </div>
+
+            <!-- Vision card -->
+            <div class="about-card p-8 sm:p-10">
+              <div class="value-icon" aria-hidden="true">↗</div>
+
+              <p class="eyebrow mt-7">Our Vision</p>
+
+              <h3 class="mt-4 text-2xl font-bold">A smarter way to work.</h3>
+
+              <p class="mt-5 leading-8 text-[#8a8a85]">
+                We envision a future where technology removes unnecessary
+                complexity, teams collaborate with confidence, and people have
+                more time for meaningful work.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!--  CORE VALUES  -->
+
+      <section class="border-t section-divider px-6 py-24">
+        <div class="mx-auto max-w-7xl">
+          <div class="max-w-2xl">
+            <span class="eyebrow"> What We Believe </span>
+
+            <h2
+              class="mt-5 text-3xl font-bold tracking-tight sm:text-4xl md:text-5xl"
+            >
+              The principles behind
+              <span class="accent-text">every decision.</span>
+            </h2>
+
+            <p class="mt-5 leading-7 text-[#8a8a85]">
+              Good software should solve real problems without creating
+              unnecessary complexity.
+            </p>
+          </div>
+
+          <div class="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            <!-- Value 1 -->
+            <div class="about-card p-7">
+              <div class="value-icon" aria-hidden="true">✦</div>
+
+              <h3 class="mt-6 text-xl font-bold">Simplicity</h3>
+
+              <p class="mt-3 text-sm leading-7 text-[#8a8a85]">
+                Keep interfaces intuitive and workflows easy to understand.
+              </p>
+            </div>
+
+            <!-- Value 2 -->
+            <div class="about-card p-7">
+              <div class="value-icon" aria-hidden="true">◇</div>
+
+              <h3 class="mt-6 text-xl font-bold">Transparency</h3>
+
+              <p class="mt-3 text-sm leading-7 text-[#8a8a85]">
+                Make responsibilities, progress, and priorities clear.
+              </p>
+            </div>
+
+            <!-- Value 3 -->
+            <div class="about-card p-7">
+              <div class="value-icon" aria-hidden="true">↗</div>
+
+              <h3 class="mt-6 text-xl font-bold">Innovation</h3>
+
+              <p class="mt-3 text-sm leading-7 text-[#8a8a85]">
+                Keep exploring better ways to solve everyday challenges.
+              </p>
+            </div>
+
+            <!-- Value 4 -->
+            <div class="about-card p-7">
+              <div class="value-icon" aria-hidden="true">◎</div>
+
+              <h3 class="mt-6 text-xl font-bold">Collaboration</h3>
+
+              <p class="mt-3 text-sm leading-7 text-[#8a8a85]">
+                Encourage shared ownership and stronger teamwork.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!--  WHY NEXORA  -->
+
+      <section class="border-t section-divider bg-[#111111] px-6 py-24">
+        <div class="mx-auto grid max-w-7xl items-center gap-14 md:grid-cols-2">
+          <!-- Section introduction -->
+          <div>
+            <span class="eyebrow"> The Nexora Approach </span>
+
+            <h2
+              class="mt-5 text-3xl font-bold leading-tight tracking-tight sm:text-4xl md:text-5xl"
+            >
+              Technology should
+              <span class="accent-text">work for people.</span>
+            </h2>
+
+            <p class="mt-6 leading-8 text-[#8a8a85]">
+              Productivity isn't about adding more tools or filling every minute
+              of the day. It's about having the right structure to focus on what
+              matters.
+            </p>
+
+            <p class="mt-5 leading-8 text-[#8a8a85]">
+              Nexora brings this philosophy into its product experience through
+              thoughtful design, connected workflows, and a focus on clarity.
+            </p>
+
+            <a href="features.html" class="brand-button mt-9">
+              Discover Our Features
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+
+          <!-- Three key principles -->
+          <div class="space-y-4">
+            <div class="about-card flex items-start gap-5 p-6">
+              <div class="value-icon shrink-0" aria-hidden="true">01</div>
+
+              <div>
+                <h3 class="font-bold">One connected workspace</h3>
+
+                <p class="mt-2 text-sm leading-7 text-[#8a8a85]">
+                  Keep important project information organized and accessible.
+                </p>
+              </div>
+            </div>
+
+            <div class="about-card flex items-start gap-5 p-6">
+              <div class="value-icon shrink-0" aria-hidden="true">02</div>
+
+              <div>
+                <h3 class="font-bold">Clarity at every step</h3>
+
+                <p class="mt-2 text-sm leading-7 text-[#8a8a85]">
+                  Understand priorities, responsibilities, and progress.
+                </p>
+              </div>
+            </div>
+
+            <div class="about-card flex items-start gap-5 p-6">
+              <div class="value-icon shrink-0" aria-hidden="true">03</div>
+
+              <div>
+                <h3 class="font-bold">Designed to grow</h3>
+
+                <p class="mt-2 text-sm leading-7 text-[#8a8a85]">
+                  Build better habits and workflows as your projects evolve.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!--  CALL TO ACTION  -->
+
+      <section class="border-t section-divider px-6 py-24">
+        <div
+          class="relative mx-auto max-w-5xl overflow-hidden rounded-3xl border border-[#3b3b2a] bg-[#1f1f1f] px-7 py-16 text-center sm:px-14"
+        >
+          <!-- Decorative glow -->
+          <div
+            aria-hidden="true"
+            class="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-[#d4ff3a]/10 blur-[90px]"
+          ></div>
+
+          <div class="relative">
+            <span class="eyebrow"> Your Next Chapter </span>
+
+            <h2
+              class="mx-auto mt-5 max-w-3xl text-3xl font-bold leading-tight sm:text-4xl md:text-5xl"
+            >
+              Ready to make your work
+              <span class="accent-text">work better?</span>
+            </h2>
+
+            <p class="mx-auto mt-5 max-w-xl leading-7 text-[#8a8a85]">
+              Explore a more organized approach to projects, productivity, and
+              collaboration.
+            </p>
+
+            <div class="mt-9 flex flex-wrap justify-center gap-4">
+              <a href="pricing.html" class="brand-button">
+                View Pricing
+                <span aria-hidden="true">↗</span>
+              </a>
+
+              <a href="contact.html" class="outline-button"> Get in Touch </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!--  FOOTER  -->
+
+    <footer class="border-t border-[#292929] px-6 pb-8 pt-16">
+      <div class="mx-auto max-w-7xl">
+        <div class="grid gap-12 sm:grid-cols-2 lg:grid-cols-4">
+          <!-- Brand information -->
+          <div>
+            <a
+              href="index.html"
+              class="text-2xl font-extrabold tracking-tight"
+              aria-label="Nexora home"
+            >
+              Nexora<span class="accent-text">.</span>
+            </a>
+
+            <p class="mt-5 max-w-xs text-sm leading-7 text-[#8a8a85]">
+              A smarter, simpler way to organize work, manage projects, and
+              bring teams together.
+            </p>
+          </div>
+
+          <!-- Explore links -->
+          <div>
+            <h3 class="font-bold">Explore</h3>
+
+            <div class="mt-5 flex flex-col gap-3 text-sm text-[#8a8a85]">
+              <a href="index.html" class="hover:text-[#d4ff3a]"> Home </a>
+
+              <a href="features.html" class="hover:text-[#d4ff3a]">
+                Features
+              </a>
+
+              <a href="pricing.html" class="hover:text-[#d4ff3a]"> Pricing </a>
+
+              <a
+                href="about.html"
+                class="hover:text-[#d4ff3a]"
+                aria-current="page"
+              >
+                About Us
+              </a>
+            </div>
+          </div>
+
+          <!-- Resource links -->
+          <div>
+            <h3 class="font-bold">Resources</h3>
+
+            <div class="mt-5 flex flex-col gap-3 text-sm text-[#8a8a85]">
+              <a href="contact.html" class="hover:text-[#d4ff3a]"> Contact </a>
+
+              <a href="index.html#faq" class="hover:text-[#d4ff3a]">
+                Help Center
+              </a>
+
+              <a href="pricing.html#faq" class="hover:text-[#d4ff3a]"> FAQs </a>
+            </div>
+          </div>
+
+          <!-- Contact information -->
+          <div>
+            <h3 class="font-bold">Let's Connect</h3>
+
+            <p class="mt-5 text-sm leading-7 text-[#8a8a85]">
+              Have a question or an idea? We'd love to hear from you.
+            </p>
+
+            <a
+              href="contact.html"
+              class="mt-4 inline-block text-sm font-semibold text-[#d4ff3a] hover:underline"
+            >
+              Contact Us
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Copyright -->
+        <div
+          class="mt-14 flex flex-col justify-between gap-4 border-t border-[#292929] pt-7 text-xs text-[#8a8a85] sm:flex-row"
+        >
+          <p>© <span id="year"></span> Nexora. All rights reserved.</p>
+
+          <p>Designed with purpose. Built for better work.</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Shared JavaScript -->
+    <script src="js/main.js"></script>
+  </body>
+</html>

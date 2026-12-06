@@ -1,0 +1,1106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Nexora — Work Smarter. Grow Faster.</title>
+
+    <!-- SEO description -->
+    <meta
+      name="description"
+      content="Explore the Nexora productivity platform concept: a frontend demo for project management, workflow organization and team collaboration."
+    />
+
+    <!-- Tailwind CSS browser build for development -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Custom theme and global styles -->
+    <style type="text/tailwindcss">
+      @theme {
+        --color-background: #0d0d0d;
+        --color-surface: #1f1f1f;
+        --color-accent: #d4ff3a;
+        --color-muted: #8a8a85;
+        --color-foreground: #f5f5f0;
+
+        --font-sans: "DM Sans", sans-serif;
+      }
+
+      /* Smooth scrolling for internal navigation links */
+      html {
+        scroll-behavior: smooth;
+      }
+
+      /* Default website colours */
+      body {
+        background-color: var(--color-background);
+        color: var(--color-foreground);
+      }
+
+      /* Reusable lime accent button */
+      .brand-button {
+        background-color: var(--color-accent);
+        color: var(--color-background);
+        transition: all 0.25s ease;
+      }
+
+      .brand-button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(212, 255, 58, 0.15);
+      }
+
+      /* Highlighted heading text */
+      .gradient-text {
+        color: var(--color-accent);
+      }
+
+      /* Glass effect for navbar */
+      .glass {
+        background: rgba(31, 31, 31, 0.92);
+        backdrop-filter: blur(16px);
+      }
+
+      /* Subtle grid background for the hero section */
+      .grid-bg {
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+          linear-gradient(
+            90deg,
+            rgba(255, 255, 255, 0.025) 1px,
+            transparent 1px
+          );
+        background-size: 50px 50px;
+      }
+
+      /* Soft lime glow behind the hero content */
+      .hero-glow {
+        pointer-events: none;
+        background: radial-gradient(
+          circle at center,
+          rgba(212, 255, 58, 0.08),
+          transparent 65%
+        );
+      }
+    </style>
+  </head>
+
+  <body class="font-sans antialiased">
+    <!-- NAVBAR -->
+
+    <header class="fixed top-0 z-50 w-full border-b border-white/10 glass">
+      <nav
+        class="mx-auto flex max-w-7xl items-center justify-between px-6 py-4"
+        aria-label="Main navigation"
+      >
+        <!-- Website logo -->
+        <a
+          href="index.html"
+          class="flex items-center gap-2 text-2xl font-extrabold tracking-tight"
+        >
+          <span
+            class="flex h-9 w-9 items-center justify-center rounded-xl brand-button"
+            aria-hidden="true"
+          >
+            N
+          </span>
+
+          Nexora<span class="text-accent">.</span>
+        </a>
+
+        <!-- Desktop navigation links -->
+        <div class="hidden items-center gap-8 text-sm text-gray-300 md:flex">
+          <a
+            href="index.html"
+            class="text-white transition hover:text-accent"
+            aria-current="page"
+          >
+            Home
+          </a>
+
+          <a href="features.html" class="transition hover:text-accent">
+            Features
+          </a>
+
+          <a href="pricing.html" class="transition hover:text-accent">
+            Pricing
+          </a>
+
+          <a href="about.html" class="transition hover:text-accent"> About </a>
+
+          <a href="contact.html" class="transition hover:text-accent">
+            Contact
+          </a>
+        </div>
+
+        <!-- Desktop action buttons -->
+        <div class="hidden items-center gap-4 md:flex">
+          <a href="contact.html" class="text-sm text-gray-300 hover:text-white">
+            Contact Us
+          </a>
+
+          <a
+            href="pricing.html"
+            class="brand-button rounded-lg px-5 py-2.5 text-sm font-semibold"
+          >
+            Get Started →
+          </a>
+        </div>
+
+        <!-- Mobile navigation toggle button -->
+        <button
+          id="menu-btn"
+          type="button"
+          class="rounded-lg border border-white/10 p-2 text-xl md:hidden"
+          aria-label="Toggle navigation"
+          aria-controls="mobile-menu"
+          aria-expanded="false"
+        >
+          ☰
+        </button>
+      </nav>
+
+      <!-- Mobile navigation menu -->
+      <div
+        id="mobile-menu"
+        class="hidden border-t border-white/10 bg-background px-6 py-5 md:hidden"
+      >
+        <div class="flex flex-col gap-5 text-sm text-gray-300">
+          <a href="index.html" class="hover:text-accent"> Home </a>
+
+          <a href="features.html" class="hover:text-accent"> Features </a>
+
+          <a href="pricing.html" class="hover:text-accent"> Pricing </a>
+
+          <a href="about.html" class="hover:text-accent"> About </a>
+
+          <a href="contact.html" class="hover:text-accent"> Contact </a>
+
+          <a
+            href="pricing.html"
+            class="brand-button rounded-lg px-5 py-3 text-center font-semibold"
+          >
+            Get Started →
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN -->
+
+    <main>
+      <!-- HERO SECTION -->
+      <section
+        class="relative overflow-hidden grid-bg px-6 pb-24 pt-40 lg:pb-32 lg:pt-48"
+      >
+        <!-- Decorative background glow -->
+        <div class="hero-glow absolute inset-0" aria-hidden="true"></div>
+
+        <div class="relative mx-auto max-w-5xl text-center">
+          <!-- Hero badge -->
+          <div
+            class="mb-8 inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/10 px-4 py-2 text-sm text-accent"
+          >
+            <span
+              class="h-2 w-2 animate-pulse rounded-full bg-accent"
+              aria-hidden="true"
+            ></span>
+
+            Introducing the future of productivity
+
+            <span aria-hidden="true">→</span>
+          </div>
+
+          <!-- Main heading -->
+          <h1
+            class="text-5xl font-extrabold leading-tight tracking-tight sm:text-6xl lg:text-7xl"
+          >
+            Work smarter.
+            <br />
+            <span class="gradient-text">Grow faster.</span>
+          </h1>
+
+          <!-- Hero description -->
+          <p
+            class="mx-auto mt-7 max-w-2xl text-base leading-8 text-gray-400 sm:text-lg"
+          >
+            One powerful platform to manage your projects, automate workflows
+            and bring your team's best ideas to life.
+          </p>
+
+          <!-- Hero action buttons -->
+          <div class="mt-10 flex flex-col justify-center gap-4 sm:flex-row">
+            <a
+              href="pricing.html"
+              class="brand-button rounded-xl px-8 py-4 font-semibold"
+            >
+              Explore Plans →
+            </a>
+
+            <a
+              href="#product-preview"
+              class="rounded-xl border border-white/15 bg-white/5 px-8 py-4 font-semibold text-white transition hover:bg-white/10"
+            >
+              Explore Platform
+            </a>
+          </div>
+
+          <!-- Concept disclosure -->
+          <p class="mt-5 text-xs text-gray-500">
+            Concept preview · No account or subscription is required
+          </p>
+        </div>
+
+        <!--DASHBOARD PREVIEW-->
+
+        <div id="product-preview" class="relative mx-auto mt-20 max-w-6xl">
+          <!-- Decorative dashboard glow -->
+          <div
+            class="absolute -inset-5 rounded-3xl bg-accent/10 blur-3xl"
+            aria-hidden="true"
+          ></div>
+
+          <!-- Dashboard main container -->
+          <div
+            class="relative overflow-hidden rounded-2xl border border-white/10 bg-surface shadow-2xl shadow-black/30"
+          >
+            <!-- Dashboard browser header -->
+            <div
+              class="flex items-center justify-between border-b border-white/10 px-5 py-4"
+            >
+              <div class="flex items-center gap-2">
+                <span
+                  class="h-3 w-3 rounded-full bg-red-400"
+                  aria-hidden="true"
+                ></span>
+
+                <span
+                  class="h-3 w-3 rounded-full bg-yellow-400"
+                  aria-hidden="true"
+                ></span>
+
+                <span
+                  class="h-3 w-3 rounded-full bg-green-400"
+                  aria-hidden="true"
+                ></span>
+              </div>
+
+              <span class="text-xs text-gray-500">
+                app.nexora.io/dashboard
+              </span>
+
+              <span class="text-xs text-accent">
+                <span aria-hidden="true">●</span>
+                Illustrative Preview
+              </span>
+            </div>
+
+            <!-- Dashboard layout -->
+            <div class="grid md:grid-cols-[190px_1fr]">
+              <!-- Dashboard sidebar -->
+              <aside class="hidden border-r border-white/10 p-5 md:block">
+                <div class="mb-8 text-sm font-bold">Nexora Workspace</div>
+
+                <div class="space-y-3 text-xs text-gray-400">
+                  <div class="rounded-lg bg-accent/10 px-3 py-3 text-accent">
+                    <span aria-hidden="true">▦</span>
+                    Overview
+                  </div>
+
+                  <div class="px-3 py-2">
+                    <span aria-hidden="true">▣</span>
+                    Projects
+                  </div>
+
+                  <div class="px-3 py-2">
+                    <span aria-hidden="true">◷</span>
+                    Tasks
+                  </div>
+
+                  <div class="px-3 py-2">
+                    <span aria-hidden="true">♧</span>
+                    Team
+                  </div>
+
+                  <div class="px-3 py-2">
+                    <span aria-hidden="true">⚙</span>
+                    Settings
+                  </div>
+                </div>
+              </aside>
+
+              <!-- Dashboard main content -->
+              <div class="min-w-0 p-5 sm:p-8">
+                <!-- Dashboard welcome message -->
+                <div class="flex flex-wrap items-center justify-between gap-4">
+                  <div>
+                    <p class="text-xs text-gray-500">WORKSPACE OVERVIEW</p>
+
+                    <h3 class="mt-2 text-xl font-bold">
+                      Good morning, Alex 👋
+                    </h3>
+
+                    <p class="mt-1 text-xs text-gray-500">
+                      Sample workspace data for layout demonstration.
+                    </p>
+                  </div>
+
+                  <!-- Static decorative dashboard element -->
+                  <span
+                    class="inline-flex rounded-lg bg-accent px-4 py-2 text-xs font-semibold text-background"
+                  >
+                    + New Project
+                  </span>
+                </div>
+
+                <!-- Dashboard statistics cards -->
+                <div class="mt-8 grid grid-cols-2 gap-3 lg:grid-cols-4">
+                  <div
+                    class="rounded-xl border border-white/10 bg-white/[0.03] p-4"
+                  >
+                    <p class="text-xs text-gray-500">Total Projects</p>
+
+                    <h4 class="mt-3 text-2xl font-bold">24</h4>
+
+                    <p class="mt-1 text-xs text-accent">↑ 12% this month</p>
+                  </div>
+
+                  <div
+                    class="rounded-xl border border-white/10 bg-white/[0.03] p-4"
+                  >
+                    <p class="text-xs text-gray-500">Completed Tasks</p>
+
+                    <h4 class="mt-3 text-2xl font-bold">186</h4>
+
+                    <p class="mt-1 text-xs text-accent">↑ 18% this month</p>
+                  </div>
+
+                  <div
+                    class="rounded-xl border border-white/10 bg-white/[0.03] p-4"
+                  >
+                    <p class="text-xs text-gray-500">Team Members</p>
+
+                    <h4 class="mt-3 text-2xl font-bold">12</h4>
+
+                    <p class="mt-1 text-xs text-gray-500">Across 4 teams</p>
+                  </div>
+
+                  <div
+                    class="rounded-xl border border-white/10 bg-white/[0.03] p-4"
+                  >
+                    <p class="text-xs text-gray-500">Productivity</p>
+
+                    <h4 class="mt-3 text-2xl font-bold">94%</h4>
+
+                    <p class="mt-1 text-xs text-accent">↑ 8% this month</p>
+                  </div>
+                </div>
+
+                <!-- Dashboard charts and recent tasks -->
+                <div class="mt-6 grid gap-5 lg:grid-cols-[1.5fr_1fr]">
+                  <!-- Project activity chart -->
+                  <div
+                    class="rounded-xl border border-white/10 bg-white/[0.02] p-5"
+                  >
+                    <h4 class="text-sm font-semibold">Project Activity</h4>
+
+                    <p class="mt-1 text-xs text-gray-500">
+                      Illustrative weekly activity
+                    </p>
+
+                    <!-- Decorative chart bars -->
+                    <div
+                      class="mt-8 flex h-36 items-end justify-around gap-3"
+                      aria-hidden="true"
+                    >
+                      <div class="h-[35%] w-7 rounded-t bg-accent/50"></div>
+                      <div class="h-[55%] w-7 rounded-t bg-accent/50"></div>
+                      <div class="h-[45%] w-7 rounded-t bg-accent/50"></div>
+                      <div class="h-[85%] w-7 rounded-t bg-accent"></div>
+                      <div class="h-[65%] w-7 rounded-t bg-accent/50"></div>
+                      <div class="h-[95%] w-7 rounded-t bg-accent"></div>
+                      <div class="h-[75%] w-7 rounded-t bg-accent/50"></div>
+                    </div>
+
+                    <!-- Chart labels -->
+                    <div
+                      class="mt-3 flex justify-around text-[10px] text-gray-500"
+                    >
+                      <span>Mon</span>
+                      <span>Tue</span>
+                      <span>Wed</span>
+                      <span>Thu</span>
+                      <span>Fri</span>
+                      <span>Sat</span>
+                      <span>Sun</span>
+                    </div>
+                  </div>
+
+                  <!-- Recent tasks panel -->
+                  <div
+                    class="rounded-xl border border-white/10 bg-white/[0.02] p-5"
+                  >
+                    <h4 class="text-sm font-semibold">Recent Tasks</h4>
+
+                    <div class="mt-5 space-y-5 text-xs">
+                      <div class="flex items-center justify-between gap-2">
+                        <span class="text-gray-300"> Website redesign </span>
+
+                        <span class="text-accent"> Done </span>
+                      </div>
+
+                      <div class="flex items-center justify-between gap-2">
+                        <span class="text-gray-300"> Marketing campaign </span>
+
+                        <span class="text-accent"> In progress </span>
+                      </div>
+
+                      <div class="flex items-center justify-between gap-2">
+                        <span class="text-gray-300"> Product launch </span>
+
+                        <span class="text-accent"> Done </span>
+                      </div>
+
+                      <div class="flex items-center justify-between gap-2">
+                        <span class="text-gray-300"> Team meeting </span>
+
+                        <span class="text-accent"> Upcoming </span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!--BRAND STRIP -->
+
+      <section class="border-y border-white/10 bg-white/[0.015] px-6 py-14">
+        <div class="mx-auto max-w-6xl text-center">
+          <p
+            class="text-xs font-semibold uppercase tracking-[.2em] text-gray-500"
+          >
+            Built for ambitious teams everywhere
+          </p>
+
+          <!-- Illustrative brand names -->
+          <div
+            class="mt-9 flex flex-wrap items-center justify-center gap-x-14 gap-y-7 text-xl font-bold text-gray-500"
+          >
+            <span>
+              <span aria-hidden="true">◈</span>
+              vertex
+            </span>
+
+            <span>
+              <span aria-hidden="true">◉</span>
+              layers
+            </span>
+
+            <span>
+              <span aria-hidden="true">✦</span>
+              orbit
+            </span>
+
+            <span>
+              <span aria-hidden="true">⬡</span>
+              stackly
+            </span>
+
+            <span>
+              <span aria-hidden="true">◌</span>
+              cloudbase
+            </span>
+          </div>
+
+          <p class="mt-5 text-center text-xs text-gray-600">
+            Illustrative brand names for this fictional demo brand.
+          </p>
+        </div>
+      </section>
+
+      <!--FEATURES SECTION-->
+
+      <section class="px-6 py-24 lg:py-32">
+        <div class="mx-auto max-w-7xl">
+          <!-- Features heading -->
+          <div class="mx-auto max-w-2xl text-center">
+            <span
+              class="text-sm font-semibold uppercase tracking-widest text-accent"
+            >
+              Everything you need
+            </span>
+
+            <h2 class="mt-5 text-3xl font-bold sm:text-5xl">
+              Powerful tools.
+              <span class="gradient-text">One platform.</span>
+            </h2>
+
+            <p class="mt-5 leading-7 text-gray-400">
+              Stop switching between apps. Bring your entire workflow together
+              with one intelligent workspace.
+            </p>
+          </div>
+
+          <!-- Feature cards grid -->
+          <div class="mt-16 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            <!-- Project Management -->
+            <div
+              class="rounded-2xl border border-white/10 bg-white/[0.025] p-8 transition hover:-translate-y-1 hover:border-accent/50"
+            >
+              <div
+                class="flex h-12 w-12 items-center justify-center rounded-xl bg-accent/10 text-2xl text-accent"
+                aria-hidden="true"
+              >
+                ▦
+              </div>
+
+              <h3 class="mt-7 text-xl font-bold">Project Management</h3>
+
+              <p class="mt-3 text-sm leading-7 text-gray-400">
+                Plan, organize and track projects with clear timelines and
+                real-time visibility.
+              </p>
+
+              <a
+                href="features.html"
+                class="mt-6 inline-block text-sm font-semibold text-accent"
+              >
+                Explore feature →
+              </a>
+            </div>
+
+            <!-- Workflow Automation -->
+            <div
+              class="rounded-2xl border border-white/10 bg-white/[0.025] p-8 transition hover:-translate-y-1 hover:border-accent/50"
+            >
+              <div
+                class="flex h-12 w-12 items-center justify-center rounded-xl bg-accent/10 text-2xl text-accent"
+                aria-hidden="true"
+              >
+                ⌘
+              </div>
+
+              <h3 class="mt-7 text-xl font-bold">Workflow Automation</h3>
+
+              <p class="mt-3 text-sm leading-7 text-gray-400">
+                Automate repetitive tasks and give your team more time for
+                meaningful work.
+              </p>
+
+              <a
+                href="features.html"
+                class="mt-6 inline-block text-sm font-semibold text-accent"
+              >
+                Explore feature →
+              </a>
+            </div>
+
+            <!-- Advanced Analytics -->
+            <div
+              class="rounded-2xl border border-white/10 bg-white/[0.025] p-8 transition hover:-translate-y-1 hover:border-accent/50"
+            >
+              <div
+                class="flex h-12 w-12 items-center justify-center rounded-xl bg-accent/10 text-2xl text-accent"
+                aria-hidden="true"
+              >
+                ◉
+              </div>
+
+              <h3 class="mt-7 text-xl font-bold">Advanced Analytics</h3>
+
+              <p class="mt-3 text-sm leading-7 text-gray-400">
+                Turn business data into actionable insights with
+                easy-to-understand reports.
+              </p>
+
+              <a
+                href="features.html"
+                class="mt-6 inline-block text-sm font-semibold text-accent"
+              >
+                Explore feature →
+              </a>
+            </div>
+
+            <!-- Team Collaboration -->
+            <div
+              class="rounded-2xl border border-white/10 bg-white/[0.025] p-8 transition hover:-translate-y-1 hover:border-accent/50"
+            >
+              <div
+                class="flex h-12 w-12 items-center justify-center rounded-xl bg-accent/10 text-2xl text-accent"
+                aria-hidden="true"
+              >
+                ♧
+              </div>
+
+              <h3 class="mt-7 text-xl font-bold">Team Collaboration</h3>
+
+              <p class="mt-3 text-sm leading-7 text-gray-400">
+                Keep everyone connected with shared workspaces and team
+                communication.
+              </p>
+
+              <a
+                href="features.html"
+                class="mt-6 inline-block text-sm font-semibold text-accent"
+              >
+                Explore feature →
+              </a>
+            </div>
+
+            <!-- Smart Scheduling -->
+            <div
+              class="rounded-2xl border border-white/10 bg-white/[0.025] p-8 transition hover:-translate-y-1 hover:border-accent/50"
+            >
+              <div
+                class="flex h-12 w-12 items-center justify-center rounded-xl bg-accent/10 text-2xl text-accent"
+                aria-hidden="true"
+              >
+                ◷
+              </div>
+
+              <h3 class="mt-7 text-xl font-bold">Smart Scheduling</h3>
+
+              <p class="mt-3 text-sm leading-7 text-gray-400">
+                Organize deadlines, meetings and tasks without the unnecessary
+                complexity.
+              </p>
+
+              <a
+                href="features.html"
+                class="mt-6 inline-block text-sm font-semibold text-accent"
+              >
+                Explore feature →
+              </a>
+            </div>
+
+            <!-- Enterprise Security -->
+            <div
+              class="rounded-2xl border border-white/10 bg-white/[0.025] p-8 transition hover:-translate-y-1 hover:border-accent/50"
+            >
+              <div
+                class="flex h-12 w-12 items-center justify-center rounded-xl bg-accent/10 text-2xl text-accent"
+                aria-hidden="true"
+              >
+                ⬡
+              </div>
+
+              <h3 class="mt-7 text-xl font-bold">Enterprise Security</h3>
+
+              <p class="mt-3 text-sm leading-7 text-gray-400">
+                Explore a product concept focused on organized access and
+                security-conscious workflows.
+              </p>
+
+              <a
+                href="features.html"
+                class="mt-6 inline-block text-sm font-semibold text-accent"
+              >
+                Explore feature →
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!--HOW IT WORKS-->
+
+      <section class="border-y border-white/10 bg-background px-6 py-24">
+        <div class="mx-auto max-w-7xl">
+          <!-- Section heading -->
+          <div class="text-center">
+            <span
+              class="text-sm font-semibold uppercase tracking-widest text-accent"
+            >
+              Simple by design
+            </span>
+
+            <h2 class="mt-5 text-3xl font-bold sm:text-5xl">
+              Get started in three steps
+            </h2>
+
+            <p class="mt-5 text-gray-400">
+              A better workflow is closer than you think.
+            </p>
+          </div>
+
+          <!-- Three steps -->
+          <div class="mt-16 grid gap-10 md:grid-cols-3">
+            <!-- Step 1 -->
+            <div class="text-center">
+              <div
+                class="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl border border-accent/30 bg-accent/10 text-2xl font-bold text-accent"
+                aria-hidden="true"
+              >
+                01
+              </div>
+
+              <h3 class="mt-7 text-xl font-bold">Create your workspace</h3>
+
+              <p class="mt-3 text-sm leading-7 text-gray-400">
+                Imagine bringing your team together in one organized workspace.
+              </p>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="text-center">
+              <div
+                class="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl border border-accent/30 bg-accent/10 text-2xl font-bold text-accent"
+                aria-hidden="true"
+              >
+                02
+              </div>
+
+              <h3 class="mt-7 text-xl font-bold">Organize your work</h3>
+
+              <p class="mt-3 text-sm leading-7 text-gray-400">
+                Create projects, assign tasks and build your ideal workflow.
+              </p>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="text-center">
+              <div
+                class="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl border border-accent/30 bg-accent/10 text-2xl font-bold text-accent"
+                aria-hidden="true"
+              >
+                03
+              </div>
+
+              <h3 class="mt-7 text-xl font-bold">Grow together</h3>
+
+              <p class="mt-3 text-sm leading-7 text-gray-400">
+                Track progress, discover insights and achieve more as a team.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!--TESTIMONIALS-->
+
+      <section class="px-6 py-24">
+        <div class="mx-auto max-w-7xl">
+          <!-- Section heading -->
+          <div class="text-center">
+            <span
+              class="text-sm font-semibold uppercase tracking-widest text-accent"
+            >
+              Customer stories
+            </span>
+
+            <h2 class="mt-5 text-3xl font-bold sm:text-5xl">
+              Teams love working with Nexora
+            </h2>
+          </div>
+
+          <!-- Testimonial cards -->
+          <div class="mt-14 grid gap-6 md:grid-cols-3">
+            <!-- Testimonial 1 -->
+            <div
+              class="rounded-2xl border border-white/10 bg-white/[0.025] p-7"
+            >
+              <div
+                class="text-accent"
+                aria-label="Five out of five illustrative stars"
+              >
+                ★★★★★
+              </div>
+
+              <p class="mt-5 leading-7 text-gray-300">
+                "Nexora has completely transformed how our team handles
+                projects. Everything feels more organized and manageable."
+              </p>
+
+              <div class="mt-7 border-t border-white/10 pt-5">
+                <p class="font-semibold">Sarah Mitchell</p>
+
+                <p class="mt-1 text-xs text-gray-500">Product Manager</p>
+              </div>
+            </div>
+
+            <!-- Testimonial 2 -->
+            <div
+              class="rounded-2xl border border-white/10 bg-white/[0.025] p-7"
+            >
+              <div
+                class="text-accent"
+                aria-label="Five out of five illustrative stars"
+              >
+                ★★★★★
+              </div>
+
+              <p class="mt-5 leading-7 text-gray-300">
+                "The automation features save us hours every week. It's simple
+                to use and powerful enough for our growing business."
+              </p>
+
+              <div class="mt-7 border-t border-white/10 pt-5">
+                <p class="font-semibold">James Anderson</p>
+
+                <p class="mt-1 text-xs text-gray-500">Startup Founder</p>
+              </div>
+            </div>
+
+            <!-- Testimonial 3 -->
+            <div
+              class="rounded-2xl border border-white/10 bg-white/[0.025] p-7"
+            >
+              <div
+                class="text-accent"
+                aria-label="Five out of five illustrative stars"
+              >
+                ★★★★★
+              </div>
+
+              <p class="mt-5 leading-7 text-gray-300">
+                "We finally have a clear picture of our work and team
+                performance. Nexora makes collaboration effortless."
+              </p>
+
+              <div class="mt-7 border-t border-white/10 pt-5">
+                <p class="font-semibold">Emily Carter</p>
+
+                <p class="mt-1 text-xs text-gray-500">Operations Lead</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Fictional testimonial disclosure -->
+          <p class="mt-5 text-center text-xs text-gray-600">
+            Illustrative testimonials for this fictional demo brand.
+          </p>
+        </div>
+      </section>
+
+      <!-- SECTION-->
+
+      <section
+        id="faq"
+        class="border-y border-white/10 bg-background px-6 py-24"
+      >
+        <div class="mx-auto max-w-3xl">
+          <!-- FAQ heading -->
+          <div class="text-center">
+            <span
+              class="text-sm font-semibold uppercase tracking-widest text-accent"
+            >
+              FAQ
+            </span>
+
+            <h2 class="mt-5 text-3xl font-bold sm:text-5xl">
+              Frequently asked questions
+            </h2>
+          </div>
+
+          <!-- FAQ accordion -->
+          <div class="mt-12 space-y-4">
+            <!-- FAQ 1 -->
+            <details
+              class="group rounded-xl border border-white/10 bg-white/[0.025] p-6"
+            >
+              <summary
+                class="flex cursor-pointer items-center justify-between gap-4 font-semibold"
+              >
+                What is Nexora?
+
+                <span
+                  class="faq-icon text-xl text-accent transition"
+                  aria-hidden="true"
+                >
+                  +
+                </span>
+              </summary>
+
+              <p class="mt-4 text-sm leading-7 text-gray-400">
+                Nexora is a conceptual productivity platform designed to help
+                teams manage projects, automate tasks and track performance.
+              </p>
+            </details>
+
+            <!-- FAQ 2 -->
+            <details
+              class="group rounded-xl border border-white/10 bg-white/[0.025] p-6"
+            >
+              <summary
+                class="flex cursor-pointer items-center justify-between gap-4 font-semibold"
+              >
+                Is there a free plan?
+
+                <span
+                  class="faq-icon text-xl text-accent transition"
+                  aria-hidden="true"
+                >
+                  +
+                </span>
+              </summary>
+
+              <p class="mt-4 text-sm leading-7 text-gray-400">
+                The pricing page presents example plan tiers for this concept.
+                No real subscription or account service is connected.
+              </p>
+            </details>
+
+            <!-- FAQ 3 -->
+            <details
+              class="group rounded-xl border border-white/10 bg-white/[0.025] p-6"
+            >
+              <summary
+                class="flex cursor-pointer items-center justify-between gap-4 font-semibold"
+              >
+                Can I collaborate with my team?
+
+                <span
+                  class="faq-icon text-xl text-accent transition"
+                  aria-hidden="true"
+                >
+                  +
+                </span>
+              </summary>
+
+              <p class="mt-4 text-sm leading-7 text-gray-400">
+                The platform concept includes shared workspaces, task
+                assignments and collaboration features.
+              </p>
+            </details>
+
+            <!-- FAQ 4 -->
+            <details
+              class="group rounded-xl border border-white/10 bg-white/[0.025] p-6"
+            >
+              <summary
+                class="flex cursor-pointer items-center justify-between gap-4 font-semibold"
+              >
+                How can I contact the team?
+
+                <span
+                  class="faq-icon text-xl text-accent transition"
+                  aria-hidden="true"
+                >
+                  +
+                </span>
+              </summary>
+
+              <p class="mt-4 text-sm leading-7 text-gray-400">
+                Visit our contact page to find the demo contact form and
+                business information.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!--FINAL CTA-->
+
+      <section class="px-6 py-24">
+        <div
+          class="relative mx-auto max-w-6xl overflow-hidden rounded-3xl border border-accent/20 bg-gradient-to-br from-surface via-background to-surface px-7 py-20 text-center sm:px-16"
+        >
+          <!-- Decorative background element -->
+          <div
+            class="absolute -right-20 -top-32 h-80 w-80 rounded-full bg-accent/10 blur-3xl"
+            aria-hidden="true"
+          ></div>
+
+          <div class="relative">
+            <h2 class="text-3xl font-extrabold sm:text-5xl">
+              Ready to work smarter?
+            </h2>
+
+            <p class="mx-auto mt-5 max-w-xl leading-7 text-gray-300">
+              Bring your team, projects and ideas together. Build a better way
+              of working with Nexora.
+            </p>
+
+            <a
+              href="pricing.html"
+              class="brand-button mt-9 inline-block rounded-xl px-8 py-4 font-semibold"
+            >
+              Explore Plans →
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!--FOOTER-->
+
+    <footer class="border-t border-white/10 bg-background px-6 py-14">
+      <div class="mx-auto grid max-w-7xl gap-12 md:grid-cols-4">
+        <!-- Footer brand information -->
+        <div class="md:col-span-2">
+          <a
+            href="index.html"
+            class="flex items-center gap-2 text-2xl font-extrabold"
+          >
+            <span
+              class="flex h-9 w-9 items-center justify-center rounded-xl brand-button"
+              aria-hidden="true"
+            >
+              N
+            </span>
+
+            Nexora<span class="text-accent">.</span>
+          </a>
+
+          <p class="mt-5 max-w-sm text-sm leading-7 text-gray-500">
+            Helping ambitious teams simplify their work, automate workflows and
+            achieve more together.
+          </p>
+        </div>
+
+        <!-- Company navigation links -->
+        <div>
+          <h4 class="font-semibold">Company</h4>
+
+          <div class="mt-5 flex flex-col gap-4 text-sm text-gray-500">
+            <a href="about.html" class="hover:text-accent"> About Us </a>
+
+            <a href="features.html" class="hover:text-accent"> Features </a>
+
+            <a href="pricing.html" class="hover:text-accent"> Pricing </a>
+
+            <a href="contact.html" class="hover:text-accent"> Contact </a>
+          </div>
+        </div>
+
+        <!-- Resource navigation links -->
+        <div>
+          <h4 class="font-semibold">Resources</h4>
+
+          <div class="mt-5 flex flex-col gap-4 text-sm text-gray-500">
+            <a href="#product-preview" class="hover:text-accent">
+              Product Demo
+            </a>
+
+            <a href="#faq" class="hover:text-accent"> Help Center </a>
+
+            <a href="contact.html" class="hover:text-accent"> Support </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Copyright information -->
+      <div
+        class="mx-auto mt-14 flex max-w-7xl flex-col justify-between gap-4 border-t border-white/10 pt-7 text-xs text-gray-600 sm:flex-row"
+      >
+        <p>© <span id="year"></span> Nexora. All rights reserved.</p>
+
+        <p>Designed with care for ambitious teams.</p>
+      </div>
+    </footer>
+
+    <!-- Shared JavaScript file -->
+    <script src="js/main.js"></script>
+  </body>
+</html>

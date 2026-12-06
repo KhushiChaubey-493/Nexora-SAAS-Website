@@ -1,0 +1,916 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <meta
+      name="description"
+      content="Get in touch with Nexora. Have a question, need support, or want to explore better project management? We'd love to hear from you."
+    />
+
+    <title>Contact Us | Nexora</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Tailwind CSS v4 Browser CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <style type="text/tailwindcss">
+      @theme {
+        --color-background: #0d0d0d;
+        --color-surface: #1f1f1f;
+        --color-accent: #d4ff3a;
+        --color-muted: #8a8a85;
+        --color-foreground: #f5f5f0;
+        --font-sans: "DM Sans", sans-serif;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background-color: #0d0d0d;
+        color: #f5f5f0;
+        font-family: "DM Sans", sans-serif;
+      }
+
+      .brand-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 13px 22px;
+        border-radius: 8px;
+        background: #d4ff3a;
+        color: #0d0d0d;
+        font-weight: 700;
+        transition: all 0.25s ease;
+        cursor: pointer;
+      }
+
+      .brand-button:hover {
+        background: #c3ed25;
+        transform: translateY(-2px);
+      }
+
+      .outline-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 13px 22px;
+        border: 1px solid #393939;
+        border-radius: 8px;
+        color: #f5f5f0;
+        font-weight: 600;
+        transition: all 0.25s ease;
+      }
+
+      .outline-button:hover {
+        border-color: #d4ff3a;
+        color: #d4ff3a;
+      }
+
+      .eyebrow {
+        color: #d4ff3a;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+      }
+
+      .contact-card {
+        background: #1f1f1f;
+        border: 1px solid #303030;
+        border-radius: 14px;
+        transition: all 0.3s ease;
+      }
+
+      .contact-card:hover {
+        border-color: #d4ff3a;
+        transform: translateY(-4px);
+      }
+
+      .contact-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        background: rgba(212, 255, 58, 0.1);
+        color: #d4ff3a;
+        font-size: 22px;
+      }
+
+      .form-input {
+        width: 100%;
+        border: 1px solid #393939;
+        border-radius: 8px;
+        background: #151515;
+        padding: 14px 16px;
+        color: #f5f5f0;
+        font-size: 14px;
+        outline: none;
+        transition: border-color 0.2s ease;
+      }
+
+      .form-input:focus {
+        border-color: #d4ff3a;
+      }
+
+      .form-input::placeholder {
+        color: #777770;
+      }
+
+      .form-input:focus-visible {
+        outline: 2px solid rgba(212, 255, 58, 0.25);
+        outline-offset: 2px;
+      }
+
+      .faq-item {
+        border-bottom: 1px solid #303030;
+      }
+
+      .faq-item summary {
+        cursor: pointer;
+        list-style: none;
+      }
+
+      .faq-item summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .faq-item summary::after {
+        content: "+";
+        float: right;
+        color: #d4ff3a;
+        font-size: 22px;
+      }
+
+      .faq-item[open] summary::after {
+        content: "−";
+      }
+    </style>
+  </head>
+
+  <body class="antialiased">
+    <!--  NAVBAR  -->
+
+    <header
+      class="sticky top-0 z-50 border-b border-[#292929] bg-[#0d0d0d]/95 backdrop-blur-lg"
+    >
+      <nav
+        class="mx-auto flex max-w-7xl items-center justify-between px-6 py-5 lg:px-10"
+      >
+        <a href="index.html" class="text-2xl font-extrabold tracking-tight">
+          Nexora<span class="text-[#d4ff3a]">.</span>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <div
+          class="hidden items-center gap-9 text-sm font-medium text-[#8a8a85] md:flex"
+        >
+          <a href="index.html" class="transition hover:text-[#d4ff3a]">Home</a>
+
+          <a href="features.html" class="transition hover:text-[#d4ff3a]">
+            Features
+          </a>
+
+          <a href="pricing.html" class="transition hover:text-[#d4ff3a]">
+            Pricing
+          </a>
+
+          <a href="about.html" class="transition hover:text-[#d4ff3a]">
+            About
+          </a>
+
+          <a href="contact.html" class="text-[#d4ff3a]" aria-current="page">
+            Contact
+          </a>
+        </div>
+
+        <a
+          href="#contact-form"
+          class="brand-button hidden text-sm md:inline-flex"
+        >
+          Send a Message <span aria-hidden="true">↗</span>
+        </a>
+
+        <!-- Mobile Menu Button -->
+        <button
+          id="menu-btn"
+          class="text-2xl text-[#f5f5f0] md:hidden"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          type="button"
+        >
+          ☰
+        </button>
+      </nav>
+
+      <!-- Mobile Navigation -->
+      <div
+        id="mobile-menu"
+        class="hidden border-t border-[#292929] bg-[#0d0d0d] px-6 py-5 md:hidden"
+      >
+        <div class="flex flex-col gap-5 text-sm font-medium text-[#8a8a85]">
+          <a href="index.html" class="hover:text-[#d4ff3a]">Home</a>
+
+          <a href="features.html" class="hover:text-[#d4ff3a]"> Features </a>
+
+          <a href="pricing.html" class="hover:text-[#d4ff3a]"> Pricing </a>
+
+          <a href="about.html" class="hover:text-[#d4ff3a]"> About </a>
+
+          <a href="contact.html" class="text-[#d4ff3a]" aria-current="page">
+            Contact
+          </a>
+
+          <a href="#contact-form" class="brand-button w-fit">
+            Send a Message <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!--  HERO  -->
+
+      <section class="relative overflow-hidden px-6 py-24 md:py-32">
+        <div
+          class="pointer-events-none absolute -right-40 -top-40 h-[450px] w-[450px] rounded-full bg-[#d4ff3a]/5 blur-[120px]"
+          aria-hidden="true"
+        ></div>
+
+        <div class="relative mx-auto max-w-4xl text-center">
+          <span class="eyebrow">Contact Us</span>
+
+          <h1
+            class="mt-7 text-4xl font-bold leading-tight tracking-tight sm:text-5xl md:text-7xl"
+          >
+            Let's start a
+            <span class="text-[#d4ff3a]">conversation.</span>
+          </h1>
+
+          <p
+            class="mx-auto mt-7 max-w-2xl text-base leading-8 text-[#8a8a85] md:text-lg"
+          >
+            Have a question, an idea, or simply want to know more about Nexora?
+            We'd love to hear from you. Let's connect and make something
+            meaningful happen.
+          </p>
+
+          <a href="#contact-form" class="brand-button mt-9">
+            Get in Touch <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- ================= CONTACT INFORMATION ================= -->
+
+      <section class="border-t border-[#292929] px-6 py-20">
+        <div class="mx-auto max-w-7xl">
+          <div class="grid gap-5 md:grid-cols-3">
+            <!-- Email -->
+            <div class="contact-card p-7">
+              <div class="contact-icon" aria-hidden="true">✉</div>
+
+              <h3 class="mt-6 text-lg font-bold">Email Us</h3>
+
+              <p class="mt-3 text-sm leading-7 text-[#8a8a85]">
+                Have a question? Send us a message through our contact form.
+              </p>
+
+              <a
+                href="#contact-form"
+                class="mt-5 inline-block text-sm font-semibold text-[#d4ff3a] hover:underline"
+              >
+                Send an enquiry <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+
+            <!-- Support -->
+            <div class="contact-card p-7">
+              <div class="contact-icon" aria-hidden="true">◎</div>
+
+              <h3 class="mt-6 text-lg font-bold">Support</h3>
+
+              <p class="mt-3 text-sm leading-7 text-[#8a8a85]">
+                Need help understanding the platform or its features? We're here
+                to help.
+              </p>
+
+              <a
+                href="#contact-form"
+                class="mt-5 inline-block text-sm font-semibold text-[#d4ff3a] hover:underline"
+              >
+                Ask a question <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+
+            <!-- Collaboration -->
+            <div class="contact-card p-7">
+              <div class="contact-icon" aria-hidden="true">◇</div>
+
+              <h3 class="mt-6 text-lg font-bold">Collaboration</h3>
+
+              <p class="mt-3 text-sm leading-7 text-[#8a8a85]">
+                Have an idea or partnership opportunity? Let's explore
+                possibilities together.
+              </p>
+
+              <a
+                href="#contact-form"
+                class="mt-5 inline-block text-sm font-semibold text-[#d4ff3a] hover:underline"
+              >
+                Let's collaborate <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT FORM -->
+
+      <section
+        id="contact-form"
+        class="border-t border-[#292929] bg-[#111111] px-6 py-24"
+      >
+        <div class="mx-auto grid max-w-7xl items-start gap-16 lg:grid-cols-2">
+          <!-- Left Content -->
+          <div class="lg:sticky lg:top-32">
+            <span class="eyebrow">Get In Touch</span>
+
+            <h2
+              class="mt-5 text-3xl font-bold leading-tight tracking-tight sm:text-4xl md:text-5xl"
+            >
+              We'd love to
+              <span class="text-[#d4ff3a]">hear from you.</span>
+            </h2>
+
+            <p class="mt-6 max-w-lg leading-8 text-[#8a8a85]">
+              Tell us a little about what you're looking for. Whether it's a
+              question, feedback, or a new opportunity, use the form and we'll
+              capture your message.
+            </p>
+
+            <div class="mt-10 space-y-6">
+              <div class="flex items-start gap-4">
+                <div class="contact-icon shrink-0" aria-hidden="true">✓</div>
+
+                <div>
+                  <h3 class="font-semibold">Straightforward communication</h3>
+
+                  <p class="mt-2 text-sm leading-6 text-[#8a8a85]">
+                    Share your requirements clearly and directly.
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-4">
+                <div class="contact-icon shrink-0" aria-hidden="true">✦</div>
+
+                <div>
+                  <h3 class="font-semibold">Your feedback matters</h3>
+
+                  <p class="mt-2 text-sm leading-6 text-[#8a8a85]">
+                    Questions and suggestions help shape better experiences.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Contact Form -->
+          <div
+            class="rounded-2xl border border-[#303030] bg-[#1f1f1f] p-6 sm:p-9"
+          >
+            <h3 class="text-2xl font-bold">Send us a message</h3>
+
+            <p class="mt-2 text-sm text-[#8a8a85]">
+              Fill in the details below.
+            </p>
+
+            <form id="contactForm" class="mt-8 space-y-6" novalidate>
+              <!-- Name -->
+              <div>
+                <label for="name" class="mb-2 block text-sm font-semibold">
+                  Full Name <span class="text-[#d4ff3a]">*</span>
+                </label>
+
+                <input
+                  type="text"
+                  id="name"
+                  name="name"
+                  class="form-input"
+                  placeholder="Enter your full name"
+                  autocomplete="name"
+                  maxlength="80"
+                  required
+                />
+
+                <p
+                  id="nameError"
+                  class="mt-2 hidden text-xs text-red-400"
+                  aria-live="polite"
+                ></p>
+              </div>
+
+              <!-- Email -->
+              <div>
+                <label for="email" class="mb-2 block text-sm font-semibold">
+                  Email Address <span class="text-[#d4ff3a]">*</span>
+                </label>
+
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  class="form-input"
+                  placeholder="you@example.com"
+                  autocomplete="email"
+                  maxlength="254"
+                  required
+                />
+
+                <p
+                  id="emailError"
+                  class="mt-2 hidden text-xs text-red-400"
+                  aria-live="polite"
+                ></p>
+              </div>
+
+              <!-- Subject -->
+              <div>
+                <label for="subject" class="mb-2 block text-sm font-semibold">
+                  Subject <span class="text-[#d4ff3a]">*</span>
+                </label>
+
+                <select id="subject" name="subject" class="form-input" required>
+                  <option value="" disabled selected>Select a subject</option>
+                  <option value="General Inquiry">General Inquiry</option>
+                  <option value="Product Information">
+                    Product Information
+                  </option>
+                  <option value="Technical Support">Technical Support</option>
+                  <option value="Feedback">Feedback</option>
+                  <option value="Collaboration">Collaboration</option>
+                  <option value="Other">Other</option>
+                </select>
+
+                <p
+                  id="subjectError"
+                  class="mt-2 hidden text-xs text-red-400"
+                  aria-live="polite"
+                ></p>
+              </div>
+
+              <!-- Message -->
+              <div>
+                <label for="message" class="mb-2 block text-sm font-semibold">
+                  Your Message <span class="text-[#d4ff3a]">*</span>
+                </label>
+
+                <textarea
+                  id="message"
+                  name="message"
+                  rows="5"
+                  class="form-input resize-none"
+                  placeholder="Tell us how we can help..."
+                  minlength="10"
+                  maxlength="2000"
+                  required
+                ></textarea>
+
+                <div class="mt-2 flex justify-between gap-3">
+                  <p
+                    id="messageError"
+                    class="hidden text-xs text-red-400"
+                    aria-live="polite"
+                  ></p>
+
+                  <p class="ml-auto text-xs text-[#8a8a85]">
+                    <span id="charCount">0</span>/2000
+                  </p>
+                </div>
+              </div>
+
+              <!-- Submit Button -->
+              <button type="submit" id="submitBtn" class="brand-button w-full">
+                Send Message <span aria-hidden="true">↗</span>
+              </button>
+
+              <!-- Form Status -->
+              <div
+                id="formStatus"
+                class="hidden rounded-lg border p-4 text-sm leading-6"
+                role="status"
+                aria-live="polite"
+              ></div>
+
+              <!-- Honest Demo Notice -->
+              <p class="text-center text-xs leading-6 text-[#8a8a85]">
+                This is a frontend demo form. Messages are validated in your
+                browser but are not sent to a server.
+              </p>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ  -->
+
+      <section id="faq" class="border-t border-[#292929] px-6 py-24">
+        <div class="mx-auto max-w-4xl">
+          <div class="text-center">
+            <span class="eyebrow">FAQs</span>
+
+            <h2
+              class="mt-5 text-3xl font-bold tracking-tight sm:text-4xl md:text-5xl"
+            >
+              Got questions?
+              <span class="text-[#d4ff3a]">We've got answers.</span>
+            </h2>
+
+            <p class="mx-auto mt-5 max-w-xl leading-7 text-[#8a8a85]">
+              A few things you might want to know before getting in touch.
+            </p>
+          </div>
+
+          <div class="mt-14">
+            <details class="faq-item py-6">
+              <summary class="pr-8 text-base font-semibold">
+                What is Nexora?
+              </summary>
+
+              <p class="mt-4 text-sm leading-7 text-[#8a8a85]">
+                Nexora is a SaaS product concept focused on project management,
+                team collaboration, and productivity.
+              </p>
+            </details>
+
+            <details class="faq-item py-6">
+              <summary class="pr-8 text-base font-semibold">
+                How can I contact the Nexora team?
+              </summary>
+
+              <p class="mt-4 text-sm leading-7 text-[#8a8a85]">
+                You can use the contact form on this page to enter your name,
+                email, subject, and message. In this frontend demo, the form
+                validates your information locally.
+              </p>
+            </details>
+
+            <details class="faq-item py-6">
+              <summary class="pr-8 text-base font-semibold">
+                Does the contact form send real emails?
+              </summary>
+
+              <p class="mt-4 text-sm leading-7 text-[#8a8a85]">
+                Not yet. The current form demonstrates client-side validation. A
+                backend or email service integration is required to deliver
+                messages.
+              </p>
+            </details>
+
+            <details class="faq-item py-6">
+              <summary class="pr-8 text-base font-semibold">
+                Can I share product feedback?
+              </summary>
+
+              <p class="mt-4 text-sm leading-7 text-[#8a8a85]">
+                Yes. Choose the Feedback option in the subject field and
+                describe your suggestion in the message box.
+              </p>
+            </details>
+
+            <details class="faq-item py-6">
+              <summary class="pr-8 text-base font-semibold">
+                Is Nexora suitable for teams?
+              </summary>
+
+              <p class="mt-4 text-sm leading-7 text-[#8a8a85]">
+                Nexora's concept is designed around team productivity, project
+                organization, and collaboration.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!--  CTA  -->
+
+      <section class="border-t border-[#292929] px-6 py-20">
+        <div
+          class="mx-auto max-w-5xl rounded-3xl border border-[#3b3b2a] bg-[#1f1f1f] px-7 py-16 text-center sm:px-14"
+        >
+          <span class="eyebrow">Let's Build Better</span>
+
+          <h2
+            class="mx-auto mt-5 max-w-3xl text-3xl font-bold leading-tight sm:text-4xl md:text-5xl"
+          >
+            Better work starts with
+            <span class="text-[#d4ff3a]">the right conversation.</span>
+          </h2>
+
+          <p class="mx-auto mt-5 max-w-xl leading-7 text-[#8a8a85]">
+            Explore what Nexora is designed to make possible.
+          </p>
+
+          <div class="mt-9 flex flex-wrap justify-center gap-4">
+            <a href="features.html" class="brand-button">
+              Explore Features <span aria-hidden="true">↗</span>
+            </a>
+
+            <a href="pricing.html" class="outline-button"> View Pricing </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!--  FOOTER -->
+
+    <footer class="border-t border-[#292929] px-6 pb-8 pt-16">
+      <div class="mx-auto max-w-7xl">
+        <div class="grid gap-12 sm:grid-cols-2 lg:grid-cols-4">
+          <!-- Brand -->
+          <div>
+            <a href="index.html" class="text-2xl font-extrabold tracking-tight">
+              Nexora<span class="text-[#d4ff3a]">.</span>
+            </a>
+
+            <p class="mt-5 max-w-xs text-sm leading-7 text-[#8a8a85]">
+              A smarter, simpler way to organize work, manage projects, and
+              bring teams together.
+            </p>
+          </div>
+
+          <!-- Explore -->
+          <div>
+            <h3 class="font-bold">Explore</h3>
+
+            <div class="mt-5 flex flex-col gap-3 text-sm text-[#8a8a85]">
+              <a href="index.html" class="hover:text-[#d4ff3a]">Home</a>
+              <a href="features.html" class="hover:text-[#d4ff3a]">
+                Features
+              </a>
+              <a href="pricing.html" class="hover:text-[#d4ff3a]"> Pricing </a>
+              <a href="about.html" class="hover:text-[#d4ff3a]"> About Us </a>
+            </div>
+          </div>
+
+          <!-- Resources -->
+          <div>
+            <h3 class="font-bold">Resources</h3>
+
+            <div class="mt-5 flex flex-col gap-3 text-sm text-[#8a8a85]">
+              <a href="contact.html" class="hover:text-[#d4ff3a]"> Contact </a>
+
+              <a href="index.html#faq" class="hover:text-[#d4ff3a]">
+                Help Center
+              </a>
+
+              <a href="pricing.html#faq" class="hover:text-[#d4ff3a]">
+                Pricing FAQs
+              </a>
+            </div>
+          </div>
+
+          <!-- Connect -->
+          <div>
+            <h3 class="font-bold">Let's Connect</h3>
+
+            <p class="mt-5 text-sm leading-7 text-[#8a8a85]">
+              Have a question or an idea? We'd love to hear from you.
+            </p>
+
+            <a
+              href="#contact-form"
+              class="mt-4 inline-block text-sm font-semibold text-[#d4ff3a] hover:underline"
+            >
+              Send a Message <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Copyright -->
+        <div
+          class="mt-14 flex flex-col justify-between gap-4 border-t border-[#292929] pt-7 text-xs text-[#8a8a85] sm:flex-row"
+        >
+          <p>© <span id="year"></span> Nexora. All rights reserved.</p>
+
+          <p>Designed with purpose. Built for better work.</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+
+    <!-- Shared JavaScript: mobile navigation and dynamic copyright year -->
+    <script src="js/main.js"></script>
+
+    <!-- Contact Form Validation -->
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const contactForm = document.getElementById("contactForm");
+
+        if (!contactForm) return;
+
+        // Get form elements
+        const nameInput = document.getElementById("name");
+        const emailInput = document.getElementById("email");
+        const subjectInput = document.getElementById("subject");
+        const messageInput = document.getElementById("message");
+
+        const charCount = document.getElementById("charCount");
+        const formStatus = document.getElementById("formStatus");
+
+        // Make sure all required elements exist before continuing
+        if (
+          !nameInput ||
+          !emailInput ||
+          !subjectInput ||
+          !messageInput ||
+          !charCount ||
+          !formStatus
+        ) {
+          console.error("Contact form elements are missing.");
+          return;
+        }
+
+        // Character Counter
+        function updateCharacterCount() {
+          charCount.textContent = messageInput.value.length;
+        }
+
+        // Initialize the counter and update it while typing
+        updateCharacterCount();
+
+        messageInput.addEventListener("input", updateCharacterCount);
+
+        // Display a validation error
+        function showError(input, errorId, message) {
+          const errorElement = document.getElementById(errorId);
+
+          if (!errorElement) return;
+
+          errorElement.textContent = message;
+          errorElement.classList.remove("hidden");
+
+          input.setAttribute("aria-invalid", "true");
+          input.setAttribute("aria-describedby", errorId);
+        }
+
+        // Clear a validation error
+        function clearError(input, errorId) {
+          const errorElement = document.getElementById(errorId);
+
+          if (!errorElement) return;
+
+          errorElement.textContent = "";
+          errorElement.classList.add("hidden");
+
+          input.removeAttribute("aria-invalid");
+
+          // Remove only this error reference without deleting other descriptions
+          const describedBy = (input.getAttribute("aria-describedby") || "")
+            .split(/\s+/)
+            .filter((id) => id && id !== errorId);
+
+          if (describedBy.length > 0) {
+            input.setAttribute("aria-describedby", describedBy.join(" "));
+          } else {
+            input.removeAttribute("aria-describedby");
+          }
+        }
+
+        // Clear all existing validation errors
+        function clearAllErrors() {
+          clearError(nameInput, "nameError");
+          clearError(emailInput, "emailError");
+          clearError(subjectInput, "subjectError");
+          clearError(messageInput, "messageError");
+        }
+
+        // Validate all form fields
+        function validateForm() {
+          let isValid = true;
+
+          const name = nameInput.value.trim();
+          const email = emailInput.value.trim();
+          const subject = subjectInput.value;
+          const message = messageInput.value.trim();
+
+          clearAllErrors();
+
+          // Name Validation
+          if (name.length < 2) {
+            showError(
+              nameInput,
+              "nameError",
+              "Please enter a name with at least 2 characters.",
+            );
+
+            isValid = false;
+          }
+
+          // Email Validation
+          const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+          if (!emailPattern.test(email)) {
+            showError(
+              emailInput,
+              "emailError",
+              "Please enter a valid email address.",
+            );
+
+            isValid = false;
+          }
+
+          // Subject Validation
+          if (!subject) {
+            showError(subjectInput, "subjectError", "Please select a subject.");
+
+            isValid = false;
+          }
+
+          // Message Validation
+          if (message.length < 10) {
+            showError(
+              messageInput,
+              "messageError",
+              "Your message must contain at least 10 characters.",
+            );
+
+            isValid = false;
+          }
+
+          return isValid;
+        }
+
+        // Clear individual errors when the user edits a field
+        nameInput.addEventListener("input", () => {
+          clearError(nameInput, "nameError");
+        });
+
+        emailInput.addEventListener("input", () => {
+          clearError(emailInput, "emailError");
+        });
+
+        subjectInput.addEventListener("change", () => {
+          clearError(subjectInput, "subjectError");
+        });
+
+        messageInput.addEventListener("input", () => {
+          clearError(messageInput, "messageError");
+        });
+
+        // Handle Form Submission
+        contactForm.addEventListener("submit", (event) => {
+          event.preventDefault();
+
+          // Hide any previous status message
+          formStatus.classList.add("hidden");
+          formStatus.textContent = "";
+
+          // Stop submission if validation fails
+          if (!validateForm()) {
+            const firstInvalid = contactForm.querySelector(
+              '[aria-invalid="true"]',
+            );
+
+            if (firstInvalid) {
+              firstInvalid.focus();
+            }
+
+            return;
+          }
+
+          // Show frontend demo success message
+          formStatus.className =
+            "rounded-lg border border-[#d4ff3a]/30 bg-[#d4ff3a]/10 p-4 text-sm leading-6 text-[#d4ff3a]";
+
+          formStatus.textContent =
+            "Your form has been validated successfully! This is a frontend demo, so your message has not been sent.";
+
+          formStatus.classList.remove("hidden");
+
+          // Reset the form after successful client-side validation
+          contactForm.reset();
+
+          // Reset the character counter
+          updateCharacterCount();
+        });
+      });
+    </script>
+  </body>
+</html>

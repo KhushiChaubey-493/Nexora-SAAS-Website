@@ -1,0 +1,822 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Pricing | Nexora — Simple Plans, Powerful Growth</title>
+    <meta
+      name="description"
+      content="Explore Nexora's illustrative productivity and workflow management pricing plans."
+    />
+
+    <!-- Tailwind CSS browser build for development and preview. -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <!-- Google Font: DM Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <style type="text/tailwindcss">
+      @theme {
+        --color-background: #0d0d0d;
+        --color-surface: #1f1f1f;
+        --color-accent: #d4ff3a;
+        --color-muted: #8a8a85;
+        --color-foreground: #f5f5f0;
+        --font-sans: "DM Sans", sans-serif;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background: var(--color-background);
+        color: var(--color-foreground);
+      }
+
+      /* Primary Nexora button styling */
+      .brand-button {
+        background: var(--color-accent);
+        color: var(--color-background);
+        transition: all 0.25s ease;
+      }
+
+      .brand-button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(212, 255, 58, 0.15);
+      }
+
+      /* Pricing card styling */
+      .pricing-card {
+        background: var(--color-surface);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        transition: all 0.3s ease;
+      }
+
+      .pricing-card:hover {
+        transform: translateY(-5px);
+        border-color: rgba(212, 255, 58, 0.4);
+      }
+
+      /* Highlight the Professional plan */
+      .featured-card {
+        border: 1px solid var(--color-accent);
+        box-shadow: 0 0 40px rgba(212, 255, 58, 0.06);
+      }
+
+      /* Monthly/yearly toggle styling */
+      .billing-option {
+        transition: all 0.2s ease;
+      }
+
+      .billing-option.active {
+        background: var(--color-accent);
+        color: var(--color-background);
+      }
+
+      /* FAQ accordion styling */
+      details summary {
+        cursor: pointer;
+        list-style: none;
+      }
+
+      details summary::-webkit-details-marker {
+        display: none;
+      }
+
+      details[open] .faq-icon {
+        transform: rotate(45deg);
+      }
+    </style>
+  </head>
+
+  <body class="font-sans antialiased">
+    <!-- NAVBAR -->
+    <header
+      class="fixed top-0 z-50 w-full border-b border-white/10 bg-[#0d0d0d]/90 backdrop-blur-xl"
+    >
+      <nav
+        class="mx-auto flex max-w-7xl items-center justify-between px-6 py-4"
+      >
+        <!-- Brand logo -->
+        <a
+          href="index.html"
+          class="flex items-center gap-2 text-2xl font-extrabold"
+        >
+          <span
+            class="flex h-9 w-9 items-center justify-center rounded-lg bg-accent text-background"
+            aria-hidden="true"
+          >
+            N
+          </span>
+          Nexora<span class="text-accent">.</span>
+        </a>
+
+        <!-- Desktop navigation -->
+        <div class="hidden items-center gap-8 text-sm text-muted md:flex">
+          <a href="index.html" class="transition hover:text-accent">Home</a>
+
+          <a href="features.html" class="transition hover:text-accent">
+            Features
+          </a>
+
+          <a href="pricing.html" class="text-accent" aria-current="page">
+            Pricing
+          </a>
+
+          <a href="about.html" class="transition hover:text-accent">About</a>
+
+          <a href="contact.html" class="transition hover:text-accent">
+            Contact
+          </a>
+        </div>
+
+        <!-- Desktop action buttons -->
+        <div class="hidden items-center gap-4 md:flex">
+          <a
+            href="contact.html"
+            class="text-sm text-muted hover:text-foreground"
+          >
+            Contact Us
+          </a>
+
+          <a
+            href="#pricing-plans"
+            class="brand-button rounded-lg px-5 py-2.5 text-sm font-bold"
+          >
+            View Plans <span aria-hidden="true">→</span>
+          </a>
+        </div>
+
+        <!-- Mobile navigation toggle -->
+        <button
+          id="menu-btn"
+          type="button"
+          class="rounded-lg border border-white/10 p-2 text-xl md:hidden"
+          aria-label="Toggle navigation"
+          aria-controls="mobile-menu"
+          aria-expanded="false"
+        >
+          ☰
+        </button>
+      </nav>
+
+      <!-- MOBILE MENU -->
+      <div
+        id="mobile-menu"
+        class="hidden border-t border-white/10 bg-background px-6 py-5 md:hidden"
+      >
+        <div class="flex flex-col gap-5 text-sm text-muted">
+          <a href="index.html">Home</a>
+          <a href="features.html">Features</a>
+
+          <a href="pricing.html" class="text-accent" aria-current="page">
+            Pricing
+          </a>
+
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+
+          <a
+            href="#pricing-plans"
+            class="brand-button rounded-lg px-5 py-3 text-center font-bold"
+          >
+            View Plans <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- HERO SECTION -->
+      <section
+        class="relative overflow-hidden px-6 pb-16 pt-40 text-center lg:pt-48"
+      >
+        <!-- Decorative background glow -->
+        <div
+          class="pointer-events-none absolute left-1/2 top-20 h-96 w-96 -translate-x-1/2 rounded-full bg-[#d4ff3a]/5 blur-[120px]"
+          aria-hidden="true"
+        ></div>
+
+        <div class="relative mx-auto max-w-3xl">
+          <span
+            class="text-sm font-bold uppercase tracking-[0.2em] text-accent"
+          >
+            Simple & transparent pricing
+          </span>
+
+          <h1
+            class="mt-7 text-5xl font-extrabold leading-tight tracking-tight sm:text-6xl lg:text-7xl"
+          >
+            Plans that grow
+            <span class="text-accent">with you.</span>
+          </h1>
+
+          <p
+            class="mx-auto mt-7 max-w-2xl text-base leading-8 text-muted sm:text-lg"
+          >
+            Explore sample plans and pricing for a productivity workspace
+            designed to help teams organize their work.
+          </p>
+
+          <div
+            class="mt-8 flex flex-wrap items-center justify-center gap-3 text-xs text-muted"
+          >
+            <span>Illustrative plan examples</span>
+            <span aria-hidden="true">•</span>
+            <span>Concept pricing only</span>
+            <span aria-hidden="true">•</span>
+            <span>No real payments</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- PRICING PLANS -->
+      <section id="pricing-plans" class="px-6 pb-24">
+        <div class="mx-auto max-w-7xl">
+          <!-- BILLING TOGGLE -->
+          <div class="mb-12 flex flex-col items-center justify-center gap-4">
+            <div
+              class="flex items-center rounded-xl border border-white/10 bg-[#1f1f1f] p-1"
+            >
+              <button
+                id="monthly-btn"
+                type="button"
+                class="billing-option active rounded-lg px-6 py-3 text-sm font-semibold"
+                aria-pressed="true"
+              >
+                Monthly
+              </button>
+
+              <button
+                id="yearly-btn"
+                type="button"
+                class="billing-option rounded-lg px-6 py-3 text-sm font-semibold"
+                aria-pressed="false"
+              >
+                Yearly
+              </button>
+            </div>
+
+            <span class="text-xs font-semibold text-accent">
+              Save approximately 21% with yearly billing
+            </span>
+
+            <!-- Clearly identify this as a frontend pricing demonstration. -->
+            <p class="max-w-xl text-center text-xs leading-6 text-muted">
+              Demo pricing only. These plans and prices are illustrative;
+              subscriptions, account creation and payments are not available.
+            </p>
+          </div>
+
+          <!-- PRICING CARDS -->
+          <div class="grid items-stretch gap-6 lg:grid-cols-3">
+            <!-- STARTER PLAN -->
+            <div class="pricing-card flex flex-col rounded-2xl p-8">
+              <div>
+                <span class="text-sm font-bold text-muted">STARTER</span>
+
+                <h2 class="mt-5 text-2xl font-bold">Starter plan</h2>
+
+                <p class="mt-3 min-h-12 text-sm leading-6 text-muted">
+                  A sample entry-level package for individuals and small teams.
+                </p>
+
+                <div class="mt-8 flex items-end gap-1">
+                  <span class="text-5xl font-extrabold">$0</span>
+                  <span class="mb-2 text-sm text-muted">/ forever</span>
+                </div>
+
+                <a
+                  href="contact.html"
+                  class="mt-8 block rounded-xl border border-white/15 py-4 text-center text-sm font-bold transition hover:border-accent hover:text-accent"
+                >
+                  View Contact Page
+                </a>
+              </div>
+
+              <div class="mt-9 border-t border-white/10 pt-7">
+                <p class="text-sm font-bold">What's included:</p>
+
+                <ul class="mt-6 space-y-4 text-sm text-muted">
+                  <li>
+                    <span aria-hidden="true">✓</span> Up to 3 team members
+                  </li>
+                  <li><span aria-hidden="true">✓</span> 5 active projects</li>
+                  <li>
+                    <span aria-hidden="true">✓</span> Basic task management
+                  </li>
+                  <li>
+                    <span aria-hidden="true">✓</span> Essential collaboration
+                  </li>
+                  <li><span aria-hidden="true">✓</span> Basic dashboard</li>
+                  <li><span aria-hidden="true">✓</span> Community support</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- PROFESSIONAL PLAN -->
+            <div
+              class="pricing-card featured-card relative flex flex-col rounded-2xl p-8"
+            >
+              <div
+                class="absolute -top-4 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-accent px-5 py-2 text-xs font-extrabold uppercase tracking-wider text-background"
+              >
+                Most Popular
+              </div>
+
+              <div>
+                <span class="text-sm font-bold text-accent">
+                  PROFESSIONAL
+                </span>
+
+                <h2 class="mt-5 text-2xl font-bold">For growing teams</h2>
+
+                <p class="mt-3 min-h-12 text-sm leading-6 text-muted">
+                  A sample package with expanded tools for growing teams.
+                </p>
+
+                <div class="mt-8 flex items-end gap-1">
+                  <span id="pro-price" class="text-5xl font-extrabold">
+                    $19
+                  </span>
+
+                  <span class="mb-2 text-sm text-muted">/ month</span>
+                </div>
+
+                <p id="pro-billing" class="mt-2 text-xs text-muted">
+                  Billed monthly
+                </p>
+
+                <a
+                  href="contact.html"
+                  class="brand-button mt-6 block rounded-xl py-4 text-center text-sm font-extrabold"
+                >
+                  View Contact Page
+                </a>
+              </div>
+
+              <div class="mt-9 border-t border-white/10 pt-7">
+                <p class="text-sm font-bold">Everything in Starter, plus:</p>
+
+                <ul class="mt-6 space-y-4 text-sm text-muted">
+                  <li><span aria-hidden="true">✓</span> Unlimited projects</li>
+                  <li>
+                    <span aria-hidden="true">✓</span> Up to 20 team members
+                  </li>
+                  <li><span aria-hidden="true">✓</span> Advanced analytics</li>
+                  <li><span aria-hidden="true">✓</span> Workflow automation</li>
+                  <li><span aria-hidden="true">✓</span> Custom dashboards</li>
+                  <li><span aria-hidden="true">✓</span> Priority support</li>
+                  <li>
+                    <span aria-hidden="true">✓</span> Advanced integrations
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- ENTERPRISE PLAN -->
+            <div class="pricing-card flex flex-col rounded-2xl p-8">
+              <div>
+                <span class="text-sm font-bold text-muted">ENTERPRISE</span>
+
+                <h2 class="mt-5 text-2xl font-bold">Built to scale</h2>
+
+                <p class="mt-3 min-h-12 text-sm leading-6 text-muted">
+                  A sample package for larger organizations and complex
+                  workflows.
+                </p>
+
+                <div class="mt-8">
+                  <span class="text-4xl font-extrabold">Custom</span>
+                </div>
+
+                <a
+                  href="contact.html"
+                  class="mt-8 block rounded-xl border border-white/15 py-4 text-center text-sm font-bold transition hover:border-accent hover:text-accent"
+                >
+                  View Contact Page
+                </a>
+              </div>
+
+              <div class="mt-9 border-t border-white/10 pt-7">
+                <p class="text-sm font-bold">
+                  Everything in Professional, plus:
+                </p>
+
+                <ul class="mt-6 space-y-4 text-sm text-muted">
+                  <li><span aria-hidden="true">✓</span> Custom team limits</li>
+                  <li>
+                    <span aria-hidden="true">✓</span> Advanced access controls
+                  </li>
+                  <li>
+                    <span aria-hidden="true">✓</span> Dedicated account manager
+                  </li>
+                  <li><span aria-hidden="true">✓</span> Custom integrations</li>
+                  <li>
+                    <span aria-hidden="true">✓</span> Advanced security options
+                  </li>
+                  <li>
+                    <span aria-hidden="true">✓</span> Personalized onboarding
+                  </li>
+                  <li><span aria-hidden="true">✓</span> Dedicated support</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FEATURE COMPARISON -->
+      <section class="border-y border-white/10 bg-[#1f1f1f] px-6 py-24">
+        <div class="mx-auto max-w-6xl">
+          <div class="mx-auto max-w-2xl text-center">
+            <span
+              class="text-sm font-bold uppercase tracking-widest text-accent"
+            >
+              Compare plans
+            </span>
+
+            <h2 class="mt-5 text-3xl font-bold sm:text-5xl">
+              Find the right fit.
+            </h2>
+
+            <p class="mt-5 leading-7 text-muted">
+              Compare the available features and choose the plan that works best
+              for your team.
+            </p>
+          </div>
+
+          <!-- Horizontal scrolling keeps the table usable on small screens. -->
+          <div class="mt-14 overflow-x-auto rounded-2xl border border-white/10">
+            <table class="w-full min-w-[650px] border-collapse text-left">
+              <thead>
+                <tr class="bg-[#0d0d0d]">
+                  <th class="px-6 py-6 text-sm font-bold">Features</th>
+
+                  <th class="px-6 py-6 text-center text-sm font-bold">
+                    Starter
+                  </th>
+
+                  <th
+                    class="px-6 py-6 text-center text-sm font-bold text-accent"
+                  >
+                    Professional
+                  </th>
+
+                  <th class="px-6 py-6 text-center text-sm font-bold">
+                    Enterprise
+                  </th>
+                </tr>
+              </thead>
+
+              <tbody class="text-sm">
+                <tr class="border-t border-white/10">
+                  <td class="px-6 py-5 text-muted">Projects</td>
+                  <td class="px-6 py-5 text-center">5</td>
+                  <td class="px-6 py-5 text-center text-accent">Unlimited</td>
+                  <td class="px-6 py-5 text-center">Unlimited</td>
+                </tr>
+
+                <tr class="border-t border-white/10">
+                  <td class="px-6 py-5 text-muted">Team Members</td>
+                  <td class="px-6 py-5 text-center">3</td>
+                  <td class="px-6 py-5 text-center text-accent">20</td>
+                  <td class="px-6 py-5 text-center">Custom</td>
+                </tr>
+
+                <tr class="border-t border-white/10">
+                  <td class="px-6 py-5 text-muted">Task Management</td>
+                  <td class="px-6 py-5 text-center">
+                    <span aria-label="Included">✓</span>
+                  </td>
+                  <td class="px-6 py-5 text-center text-accent">
+                    <span aria-label="Included">✓</span>
+                  </td>
+                  <td class="px-6 py-5 text-center">
+                    <span aria-label="Included">✓</span>
+                  </td>
+                </tr>
+
+                <tr class="border-t border-white/10">
+                  <td class="px-6 py-5 text-muted">Advanced Analytics</td>
+                  <td class="px-6 py-5 text-center text-muted">
+                    <span aria-label="Not included">—</span>
+                  </td>
+                  <td class="px-6 py-5 text-center text-accent">
+                    <span aria-label="Included">✓</span>
+                  </td>
+                  <td class="px-6 py-5 text-center">
+                    <span aria-label="Included">✓</span>
+                  </td>
+                </tr>
+
+                <tr class="border-t border-white/10">
+                  <td class="px-6 py-5 text-muted">Workflow Automation</td>
+                  <td class="px-6 py-5 text-center text-muted">
+                    <span aria-label="Not included">—</span>
+                  </td>
+                  <td class="px-6 py-5 text-center text-accent">
+                    <span aria-label="Included">✓</span>
+                  </td>
+                  <td class="px-6 py-5 text-center">
+                    <span aria-label="Included">✓</span>
+                  </td>
+                </tr>
+
+                <tr class="border-t border-white/10">
+                  <td class="px-6 py-5 text-muted">Custom Integrations</td>
+                  <td class="px-6 py-5 text-center text-muted">
+                    <span aria-label="Not included">—</span>
+                  </td>
+                  <td class="px-6 py-5 text-center text-muted">
+                    <span aria-label="Not included">—</span>
+                  </td>
+                  <td class="px-6 py-5 text-center">
+                    <span aria-label="Included">✓</span>
+                  </td>
+                </tr>
+
+                <tr class="border-t border-white/10">
+                  <td class="px-6 py-5 text-muted">Priority Support</td>
+                  <td class="px-6 py-5 text-center text-muted">
+                    <span aria-label="Not included">—</span>
+                  </td>
+                  <td class="px-6 py-5 text-center text-accent">
+                    <span aria-label="Included">✓</span>
+                  </td>
+                  <td class="px-6 py-5 text-center">
+                    <span aria-label="Included">✓</span>
+                  </td>
+                </tr>
+
+                <tr class="border-t border-white/10">
+                  <td class="px-6 py-5 text-muted">
+                    Dedicated Account Manager
+                  </td>
+                  <td class="px-6 py-5 text-center text-muted">
+                    <span aria-label="Not included">—</span>
+                  </td>
+                  <td class="px-6 py-5 text-center text-muted">
+                    <span aria-label="Not included">—</span>
+                  </td>
+                  <td class="px-6 py-5 text-center">
+                    <span aria-label="Included">✓</span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ SECTION -->
+      <section class="px-6 py-24">
+        <div class="mx-auto max-w-3xl">
+          <div class="text-center">
+            <span
+              class="text-sm font-bold uppercase tracking-widest text-accent"
+            >
+              Got questions?
+            </span>
+
+            <h2 class="mt-5 text-3xl font-bold sm:text-5xl">Pricing FAQs.</h2>
+          </div>
+
+          <div class="mt-12 space-y-4">
+            <details class="rounded-xl border border-white/10 bg-[#1f1f1f] p-6">
+              <summary
+                class="flex items-center justify-between gap-4 font-semibold"
+              >
+                Are these plans available to purchase?
+
+                <span
+                  class="faq-icon text-xl text-accent transition"
+                  aria-hidden="true"
+                  >+</span
+                >
+              </summary>
+
+              <p class="mt-4 text-sm leading-7 text-muted">
+                No. Nexora is a frontend website concept. The plans and prices
+                shown here are illustrative examples and cannot currently be
+                purchased.
+              </p>
+            </details>
+
+            <details class="rounded-xl border border-white/10 bg-[#1f1f1f] p-6">
+              <summary
+                class="flex items-center justify-between gap-4 font-semibold"
+              >
+                Can I change the displayed billing option?
+
+                <span
+                  class="faq-icon text-xl text-accent transition"
+                  aria-hidden="true"
+                  >+</span
+                >
+              </summary>
+
+              <p class="mt-4 text-sm leading-7 text-muted">
+                Yes. Use the Monthly and Yearly buttons above to switch the
+                illustrative Professional plan price. This is a front-end
+                demonstration only.
+              </p>
+            </details>
+
+            <details class="rounded-xl border border-white/10 bg-[#1f1f1f] p-6">
+              <summary
+                class="flex items-center justify-between gap-4 font-semibold"
+              >
+                What is included in yearly billing?
+
+                <span
+                  class="faq-icon text-xl text-accent transition"
+                  aria-hidden="true"
+                  >+</span
+                >
+              </summary>
+
+              <p class="mt-4 text-sm leading-7 text-muted">
+                The illustrative Professional yearly price is $15 per month,
+                billed annually at $180. No payment is collected on this demo
+                website.
+              </p>
+            </details>
+
+            <details class="rounded-xl border border-white/10 bg-[#1f1f1f] p-6">
+              <summary
+                class="flex items-center justify-between gap-4 font-semibold"
+              >
+                How can I ask a question about the concept?
+
+                <span
+                  class="faq-icon text-xl text-accent transition"
+                  aria-hidden="true"
+                  >+</span
+                >
+              </summary>
+
+              <p class="mt-4 text-sm leading-7 text-muted">
+                You can visit the Contact page to view the demo contact form. It
+                does not send or store messages because no backend service is
+                connected.
+              </p>
+            </details>
+
+            <details class="rounded-xl border border-white/10 bg-[#1f1f1f] p-6">
+              <summary
+                class="flex items-center justify-between gap-4 font-semibold"
+              >
+                Are there any hidden charges?
+
+                <span
+                  class="faq-icon text-xl text-accent transition"
+                  aria-hidden="true"
+                  >+</span
+                >
+              </summary>
+
+              <p class="mt-4 text-sm leading-7 text-muted">
+                The prices and plan details are sample content for this frontend
+                project. No real subscription, checkout or billing service is
+                connected.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA SECTION -->
+      <section class="px-6 pb-24">
+        <div
+          class="mx-auto max-w-6xl rounded-3xl bg-accent px-7 py-20 text-center text-background sm:px-16"
+        >
+          <h2 class="text-3xl font-extrabold sm:text-5xl">
+            Your next level starts here.
+          </h2>
+
+          <p class="mx-auto mt-5 max-w-xl leading-7 text-black/70">
+            Give your team the tools, clarity and confidence to achieve more
+            together.
+          </p>
+
+          <a
+            href="contact.html"
+            class="mt-9 inline-block rounded-xl bg-[#0d0d0d] px-8 py-4 font-bold text-[#f5f5f0] transition hover:bg-[#1f1f1f]"
+          >
+            View Contact Page <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-white/10 px-6 py-14">
+      <div class="mx-auto grid max-w-7xl gap-12 md:grid-cols-4">
+        <!-- Footer brand information -->
+        <div class="md:col-span-2">
+          <a
+            href="index.html"
+            class="flex items-center gap-2 text-2xl font-extrabold"
+          >
+            <span
+              class="flex h-9 w-9 items-center justify-center rounded-lg bg-accent text-background"
+              aria-hidden="true"
+            >
+              N
+            </span>
+
+            Nexora<span class="text-accent">.</span>
+          </a>
+
+          <p class="mt-5 max-w-sm text-sm leading-7 text-muted">
+            Helping ambitious teams simplify their work, automate workflows and
+            achieve more together.
+          </p>
+        </div>
+
+        <!-- Company navigation -->
+        <div>
+          <h4 class="font-bold">Company</h4>
+
+          <div class="mt-5 flex flex-col gap-4 text-sm text-muted">
+            <a href="about.html" class="hover:text-accent">About Us</a>
+            <a href="features.html" class="hover:text-accent">Features</a>
+            <a href="pricing.html" class="hover:text-accent">Pricing</a>
+            <a href="contact.html" class="hover:text-accent">Contact</a>
+          </div>
+        </div>
+
+        <!-- Resource navigation -->
+        <div>
+          <h4 class="font-bold">Resources</h4>
+
+          <div class="mt-5 flex flex-col gap-4 text-sm text-muted">
+            <a href="index.html" class="hover:text-accent">Home</a>
+            <a href="contact.html" class="hover:text-accent">Support</a>
+            <a href="pricing.html" class="hover:text-accent">View Plans</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dynamic copyright year is populated by js/main.js -->
+      <div
+        class="mx-auto mt-14 flex max-w-7xl flex-col justify-between gap-4 border-t border-white/10 pt-7 text-xs text-muted sm:flex-row"
+      >
+        <p>© <span id="year"></span> Nexora. All rights reserved.</p>
+        <p>Designed with care for ambitious teams.</p>
+      </div>
+    </footer>
+
+    <!-- Shared JavaScript for mobile navigation and copyright year -->
+    <script src="js/main.js"></script>
+
+    <!-- PRICING TOGGLE -->
+    <script>
+      // Updates the illustrative Professional plan price without reloading.
+
+      const monthlyBtn = document.getElementById("monthly-btn");
+      const yearlyBtn = document.getElementById("yearly-btn");
+      const proPrice = document.getElementById("pro-price");
+      const proBilling = document.getElementById("pro-billing");
+
+      // Run the toggle only when all required elements are present.
+      if (monthlyBtn && yearlyBtn && proPrice && proBilling) {
+        function setBilling(type) {
+          const isMonthly = type === "monthly";
+
+          // Update the displayed sample price and billing description.
+          proPrice.textContent = isMonthly ? "$19" : "$15";
+
+          proBilling.textContent = isMonthly
+            ? "Billed monthly"
+            : "Billed annually at $180";
+
+          // Keep visual and accessible button states synchronized.
+          monthlyBtn.classList.toggle("active", isMonthly);
+          yearlyBtn.classList.toggle("active", !isMonthly);
+
+          monthlyBtn.setAttribute("aria-pressed", String(isMonthly));
+          yearlyBtn.setAttribute("aria-pressed", String(!isMonthly));
+        }
+
+        // Monthly billing option
+        monthlyBtn.addEventListener("click", () => {
+          setBilling("monthly");
+        });
+
+        // Yearly billing option
+        yearlyBtn.addEventListener("click", () => {
+          setBilling("yearly");
+        });
+      }
+    </script>
+  </body>
+</html>
