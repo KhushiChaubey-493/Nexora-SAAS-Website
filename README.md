@@ -87,13 +87,13 @@ Follow these steps to run Nexora locally.
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/nexora-saas-website.git
+git clone https://github.com/KhushiChaubey-493/Nexora-SAAS-Website.git
 ```
 
 ### 2. Navigate to the Project Folder
 
 ```bash
-cd nexora-saas-website
+cd Nexora-SAAS-Website
 ```
 
 ### 3. Open the Website
@@ -125,20 +125,6 @@ The contact form currently demonstrates frontend functionality only.
 - Displays a client-side success message after successful validation.
 
 **Important:** The form is not connected to a backend or email service. Messages are not transmitted or stored.
-
-## Deployment
-
-Nexora can be deployed using static website hosting platforms.
-
-Recommended platforms:
-
-- [Netlify](https://www.netlify.com/)
-- [Cloudflare Pages](https://pages.cloudflare.com/)
-- [GitHub Pages](https://pages.github.com/)
-
-No backend server or database is required for the current frontend version.
-
-For production deployment, consider replacing the Tailwind CSS browser CDN with a compiled production stylesheet.
 
 ## Future Improvements
 
